@@ -1,0 +1,2364 @@
+<!DOCTYPE html>
+<html lang="bg" class="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ShoesCorner.bg - Магазин за маркови обувки</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%23FF4D4D'/%3E%3Cstop offset='50%25' stop-color='%236366F1'/%3E%3Cstop offset='100%25' stop-color='%23A855F7'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='url(%23g)'/%3E%3Cpath d='M12 42h40c2.2 0 4-1.8 4-4v-2c0-2.5-1.8-4.6-4.2-5l-11.8-2-7-8.5c-.9-1.1-2.4-1.5-3.7-1l-4.3 1.7c-1.5.6-3.2.2-4.3-.9l-2.2-2.2c-1.2-1.2-3.1-.9-4 .5L10 26.5c-1.3 2-2 4.3-2 6.7V38c0 2.2 1.8 4 4 4z' fill='%23fff'/%3E%3Cpath d='M10 38h44v3c0 1.7-1.3 3-3 3H13c-1.7 0-3-1.3-3-3v-3z' fill='%230F172A' opacity='.35'/%3E%3C/svg%3E">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: { extend: { colors: { brand: {
+        dark:'#0F172A', accent:'#FF4D4D', gold:'#F59E0B',
+        neon:'#10B981', cyan:'#06B6D4', purple:'#A855F7',
+        pink:'#EC4899', sky:'#38BDF8'
+      }}}}
+    };
+  </script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <style>
+    body{font-family:Inter,sans-serif;scroll-behavior:smooth}
+    #currentCategoryTitle{scroll-margin-top:7rem}
+    #productGrid{scroll-margin-top:7rem}
+    #catalogPagination{scroll-margin-top:7rem}
+    #springWomenBlock,#summerWomenBlock,#fallWomenBlock,#springMenBlock,#summerMenBlock,#fallMenBlock{scroll-margin-top:7rem}
+    .product-details-trigger{cursor:pointer}
+    .gradient-text{background:linear-gradient(135deg,#FF4D4D,#F59E0B 50%,#A855F7);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+    .no-scrollbar::-webkit-scrollbar{display:none}
+    .no-scrollbar{-ms-overflow-style:none;scrollbar-width:none}
+    .form-input{display:block;width:100%;margin-top:.35rem;padding:.7rem 1rem;border-radius:.75rem;border:1px solid #cbd5e1;background:#f8fafc;color:#0f172a;outline:none;transition:border-color .2s,box-shadow .2s}
+    .dark .form-input{background:#1e293b;color:#f1f5f9;border-color:#334155}
+    .form-input:focus{border-color:#6366f1;box-shadow:0 0 0 2px rgba(99,102,241,0.25)}
+
+    /* Smooth click animation for the header navigation and action buttons */
+    @keyframes headerButtonTap {
+      0% { transform: scale(1); filter: brightness(1); box-shadow: 0 0 0 0 rgba(129,140,248,0); }
+      35% { transform: scale(.92) translateY(1px); filter: brightness(1.25); box-shadow: 0 0 0 5px rgba(129,140,248,.18); }
+      70% { transform: scale(1.045) translateY(-1px); filter: brightness(1.12); box-shadow: 0 0 0 2px rgba(129,140,248,.10); }
+      100% { transform: scale(1); filter: brightness(1); box-shadow: 0 0 0 0 rgba(129,140,248,0); }
+    }
+    header button.header-click-animate,
+    header a.header-click-animate {
+      animation: headerButtonTap .38s cubic-bezier(.2,.8,.2,1);
+      transform-origin: center;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      header button.header-click-animate,
+      header a.header-click-animate { animation: none; }
+    }
+  </style>
+</head>
+<body class="bg-slate-50 dark:bg-slate-900 text-slate-800 dark:text-slate-100 min-h-screen flex flex-col transition-colors">
+
+<!-- Header & Navigation -->
+<header class="bg-slate-900/95 backdrop-blur-md text-white sticky top-0 z-40 border-b border-slate-800 shadow-lg">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="flex items-center justify-between h-16 sm:h-20 gap-3">
+      <button class="flex items-center gap-2.5 shrink-0 group" onclick="filterBrand('all')">
+        <span class="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-gradient-to-tr from-slate-700 via-indigo-500 to-purple-500 flex items-center justify-center font-black text-lg sm:text-xl shadow-md">SC</span>
+        <span class="text-lg sm:text-2xl font-black tracking-tight">ShoesCorner<span class="text-indigo-400">.bg</span></span>
+      </button>
+
+      <!-- Desktop Primary Category & Quick Links -->
+      <nav class="hidden lg:flex items-center gap-1.5 flex-1 justify-center px-2">
+        <button onclick="filterBrand('all')" class="px-3 py-2 rounded-xl text-xs font-bold text-slate-200 hover:bg-slate-800 hover:text-white transition">
+          <i class="fa-solid fa-border-all text-indigo-400 mr-1.5"></i>Всички 20 марки
+        </button>
+        <button onclick="filterAdultAudience('men')" class="px-3 py-2 rounded-xl text-xs font-bold text-blue-300 bg-blue-500/10 hover:bg-blue-500/20 border border-blue-500/20 transition">
+          <i class="fa-solid fa-mars text-blue-400 mr-1"></i>Мъже
+        </button>
+        <button onclick="filterAdultAudience('women')" class="px-3 py-2 rounded-xl text-xs font-bold text-rose-300 bg-rose-500/10 hover:bg-rose-500/20 border border-rose-500/20 transition">
+          <i class="fa-solid fa-venus text-rose-400 mr-1"></i>Жени
+        </button>
+        <a href="#kidsSection" onclick="filterKidsGender('boys')" class="px-3 py-2 rounded-xl text-xs font-bold text-sky-300 bg-sky-500/10 hover:bg-sky-500/20 border border-sky-500/20 transition">
+          <i class="fa-solid fa-child text-sky-400 mr-1.5"></i>Момчета
+        </a>
+        <a href="#kidsSection" onclick="filterKidsGender('girls')" class="px-3 py-2 rounded-xl text-xs font-bold text-pink-300 bg-pink-500/10 hover:bg-pink-500/20 border border-pink-500/20 transition">
+          <i class="fa-solid fa-child-dress text-pink-400 mr-1.5"></i>Момичета
+        </a>
+        <a href="#seasonalSection" onclick="filterSeasonalGender('both')" class="px-2 py-1 rounded-lg text-[11px] font-bold text-amber-300 bg-amber-500/10 hover:bg-amber-500/20 border border-amber-500/20 transition">
+          <i class="fa-solid fa-snowflake text-amber-400 mr-1"></i>Ботуши, Джапанки & Чехли
+        </a>
+        <button onclick="openAboutTab('store-history')" class="px-3 py-2 rounded-xl text-xs font-semibold text-slate-300 hover:bg-slate-800 hover:text-white transition">
+          <i class="fa-solid fa-store text-indigo-400 mr-1.5"></i>История
+        </button>
+        <button onclick="openAboutTab('employers')" class="px-3 py-2 rounded-xl text-xs font-semibold text-slate-300 hover:bg-slate-800 hover:text-white transition">
+          <i class="fa-solid fa-users-gear text-brand-cyan mr-1.5"></i>Екип
+        </button>
+        <a href="#returnsSection" class="px-3 py-2 rounded-xl text-xs font-semibold text-emerald-300 hover:bg-slate-800 transition">
+          <i class="fa-solid fa-rotate-left text-emerald-400 mr-1.5"></i>Връщане
+        </a>
+      </nav>
+
+      <!-- Action Buttons -->
+      <div class="flex items-center gap-2 shrink-0">
+        <!-- Admin access -->
+        <button id="adminAccessBtn" onclick="openAdminAccess()" class="h-10 px-3 rounded-xl bg-amber-500/10 hover:bg-amber-500/20 border border-amber-400/30 text-amber-300 text-xs font-bold flex items-center gap-2 transition" title="Администраторски вход">
+          <i class="fa-solid fa-shield-halved"></i><span class="hidden sm:inline" id="adminAccessLabel">Админ</span>
+        </button>
+
+        <!-- Account / Login Button & Logged-In Dropdown -->
+        <div class="relative" id="headerAccountWrap">
+          <!-- Logged Out Button -->
+          <button id="headerLoginBtn" onclick="openAuthModal('login')" class="h-10 px-3 sm:px-3.5 rounded-xl bg-indigo-600/90 hover:bg-indigo-500 border border-indigo-400/40 text-white text-xs font-bold flex items-center gap-2 shadow transition" title="Вход или Регистрация">
+            <i class="fa-solid fa-user"></i>
+            <span class="hidden sm:inline">Вход</span>
+          </button>
+
+          <!-- Logged In Pill + Dropdown -->
+          <div id="headerUserMenuWrap" class="hidden relative">
+            <button onclick="toggleAccountDropdown()" class="h-10 px-2.5 sm:px-3 rounded-xl bg-slate-800 hover:bg-slate-700 border border-indigo-500/40 text-white text-xs font-bold flex items-center gap-2 transition" title="Моят профил">
+              <span id="headerUserInitials" class="w-6 h-6 rounded-lg bg-gradient-to-tr from-indigo-500 to-purple-500 text-white text-[11px] font-black flex items-center justify-center shrink-0">SC</span>
+              <span id="headerUserGreeting" class="hidden md:inline max-w-[115px] truncate text-slate-100">Здравей</span>
+              <i class="fa-solid fa-chevron-down text-[10px] text-slate-400"></i>
+            </button>
+            <div id="accountDropdown" class="hidden absolute right-0 mt-2 w-60 rounded-2xl bg-slate-900 border border-slate-700 shadow-2xl p-2 z-50 space-y-1">
+              <div class="px-3 py-2.5 border-b border-slate-800">
+                <p id="dropdownUserName" class="text-xs font-extrabold text-white truncate">Потребител</p>
+                <p id="dropdownUserEmail" class="text-[11px] text-slate-400 truncate">user@shoescorner.bg</p>
+              </div>
+              <button onclick="openProfileModal();toggleAccountDropdown()" class="w-full text-left px-3 py-2 rounded-xl hover:bg-slate-800 text-xs font-semibold text-slate-200 flex items-center gap-2.5 transition">
+                <i class="fa-solid fa-id-card text-indigo-400 w-4"></i> Моят профил
+              </button>
+              <button onclick="openProfileModal('orders');toggleAccountDropdown()" class="w-full text-left px-3 py-2 rounded-xl hover:bg-slate-800 text-xs font-semibold text-slate-200 flex items-center gap-2.5 transition">
+                <i class="fa-solid fa-box-open text-amber-400 w-4"></i> История на поръчките
+              </button>
+              <button onclick="logoutUser();toggleAccountDropdown()" class="w-full text-left px-3 py-2 rounded-xl hover:bg-rose-500/15 text-xs font-bold text-rose-400 flex items-center gap-2.5 transition">
+                <i class="fa-solid fa-right-from-bracket w-4"></i> Изход
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <button onclick="openModal('searchModal')" class="w-10 h-10 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700/70 text-indigo-400 flex items-center justify-center transition" title="Търсачка"><i class="fa-solid fa-magnifying-glass"></i></button>
+        <button onclick="openModal('settingsModal')" class="w-10 h-10 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700/70 text-slate-200 flex items-center justify-center transition" title="Настройки"><i class="fa-solid fa-gear"></i></button>
+        <button onclick="toggleCartDrawer()" class="relative w-10 h-10 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700/70 text-slate-200 flex items-center justify-center transition" title="Количка">
+          <i class="fa-solid fa-cart-shopping"></i><span id="cartCount" class="absolute -top-1.5 -right-1.5 bg-indigo-500 text-white text-[11px] font-bold rounded-full h-5 w-5 flex items-center justify-center shadow">0</span>
+        </button>
+        <button onclick="toggleMobileMenu()" class="lg:hidden w-10 h-10 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700/70 flex items-center justify-center transition" aria-label="Меню"><i class="fa-solid fa-bars text-lg"></i></button>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOP QUICK NAVIGATION: All 20 Brands Organized Cleanly -->
+  <div class="bg-slate-950/90 border-t border-slate-800/90 px-4 sm:px-6 lg:px-8 py-3">
+    <div class="max-w-7xl mx-auto space-y-2.5">
+      <div class="flex items-center justify-between gap-2">
+        <p class="text-[10px] uppercase tracking-[0.2em] font-bold text-slate-400 flex items-center gap-2">
+          <span class="w-2 h-2 rounded-full bg-indigo-500 animate-pulse"></span>
+          Разгледай всички 20 световни марки
+        </p>
+        <div class="hidden sm:flex items-center gap-2">
+          <a href="#kidsSection" onclick="filterKidsGender('boys')" class="px-2.5 py-1 rounded-lg bg-sky-500/15 hover:bg-sky-500/25 text-sky-300 text-[11px] font-bold transition"><i class="fa-solid fa-child mr-1"></i>Момчета (12)</a>
+          <a href="#kidsSection" onclick="filterKidsGender('girls')" class="px-2.5 py-1 rounded-lg bg-pink-500/15 hover:bg-pink-500/25 text-pink-300 text-[11px] font-bold transition"><i class="fa-solid fa-child-dress mr-1"></i>Момичета (12)</a>
+          <a href="#seasonalSection" onclick="filterSeasonalGender('both')" class="px-2.5 py-1 rounded-lg bg-amber-500/15 hover:bg-amber-500/25 text-amber-300 text-[11px] font-bold transition"><i class="fa-solid fa-snowflake mr-1"></i>Ботуши, Джапанки & Чехли (24)</a>
+        </div>
+      </div>
+      <div id="topBrandBar" class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-1"></div>
+    </div>
+  </div>
+
+  <!-- Mobile Menu -->
+  <div id="mobileMenu" class="hidden lg:hidden border-t border-slate-800 bg-slate-900 px-4 py-4 space-y-3 max-h-[75vh] overflow-y-auto">
+    <!-- Mobile Account Section -->
+    <div id="mobileAccountLoggedOut" class="grid grid-cols-2 gap-2 pb-3 border-b border-slate-800">
+      <button onclick="openAuthModal('login');toggleMobileMenu()" class="px-3 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white font-bold text-xs flex items-center justify-center gap-2"><i class="fa-solid fa-right-to-bracket"></i> Вход</button>
+      <button onclick="openAuthModal('register');toggleMobileMenu()" class="px-3 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-200 font-bold text-xs flex items-center justify-center gap-2"><i class="fa-solid fa-user-plus text-indigo-400"></i> Регистрация</button>
+    </div>
+    <div id="mobileAccountLoggedIn" class="hidden pb-3 border-b border-slate-800 space-y-2">
+      <div class="flex items-center justify-between px-3 py-2 rounded-xl bg-slate-800/80 border border-indigo-500/30">
+        <div class="flex items-center gap-2.5 min-w-0">
+          <span id="mobileUserInitials" class="w-8 h-8 rounded-lg bg-gradient-to-tr from-indigo-500 to-purple-500 text-white text-xs font-black flex items-center justify-center shrink-0">SC</span>
+          <div class="min-w-0">
+            <p id="mobileUserName" class="text-xs font-bold text-white truncate">Потребител</p>
+            <p id="mobileUserEmail" class="text-[11px] text-slate-400 truncate">user@shoescorner.bg</p>
+          </div>
+        </div>
+        <button onclick="logoutUser();toggleMobileMenu()" class="px-2.5 py-1.5 rounded-lg bg-rose-500/15 text-rose-400 text-xs font-bold shrink-0"><i class="fa-solid fa-right-from-bracket mr-1"></i>Изход</button>
+      </div>
+      <div class="grid grid-cols-2 gap-2">
+        <button onclick="openProfileModal('profile');toggleMobileMenu()" class="px-3 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-xs font-semibold text-indigo-300 flex items-center justify-center gap-1.5"><i class="fa-solid fa-id-card"></i> Моят профил</button>
+        <button onclick="openProfileModal('orders');toggleMobileMenu()" class="px-3 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-xs font-semibold text-amber-300 flex items-center justify-center gap-1.5"><i class="fa-solid fa-box-open"></i> Поръчки</button>
+      </div>
+    </div>
+
+    <div class="grid grid-cols-2 gap-2 pb-2 border-b border-slate-800">
+      <a href="#kidsSection" onclick="filterKidsGender('boys');toggleMobileMenu()" class="px-3 py-2.5 rounded-xl bg-sky-500/15 text-sky-300 font-bold text-xs flex items-center gap-2"><i class="fa-solid fa-child"></i> Секция Момчета</a>
+      <a href="#kidsSection" onclick="filterKidsGender('girls');toggleMobileMenu()" class="px-3 py-2.5 rounded-xl bg-pink-500/15 text-pink-300 font-bold text-xs flex items-center gap-2"><i class="fa-solid fa-child-dress"></i> Секция Момичета</a>
+      <a href="#seasonalSection" onclick="filterSeasonalGender('both');toggleMobileMenu()" class="col-span-2 px-3 py-2.5 rounded-xl bg-amber-500/15 text-amber-300 font-bold text-xs flex items-center gap-2"><i class="fa-solid fa-snowflake"></i> Зимни ботуши, Джапанки & Чехли (24)</a>
+    </div>
+    <p class="text-[11px] uppercase tracking-wider font-bold text-slate-500">Всички 20 марки</p>
+    <div id="mobileBrandLinks" class="grid grid-cols-2 gap-1.5 text-xs"></div>
+    <div class="border-t border-slate-800 pt-3 space-y-1.5 text-sm">
+      <button onclick="openAboutTab('store-history');toggleMobileMenu()" class="w-full text-left px-3 py-2 rounded-xl hover:bg-slate-800 text-indigo-400 font-medium"><i class="fa-solid fa-store mr-2"></i>История на магазина</button>
+      <button onclick="openAboutTab('shoes-history');toggleMobileMenu()" class="w-full text-left px-3 py-2 rounded-xl hover:bg-slate-800 text-brand-gold font-medium"><i class="fa-solid fa-timeline mr-2"></i>История на обувките</button>
+      <button onclick="openAboutTab('employers');toggleMobileMenu()" class="w-full text-left px-3 py-2 rounded-xl hover:bg-slate-800 text-brand-cyan font-medium"><i class="fa-solid fa-users-gear mr-2"></i>Нашите работодатели</button>
+      <a href="#returnsSection" onclick="toggleMobileMenu()" class="block w-full text-left px-3 py-2 rounded-xl hover:bg-slate-800 text-emerald-400 font-medium"><i class="fa-solid fa-rotate-left mr-2"></i>Връщане и замяна на обувки</a>
+    </div>
+  </div>
+</header>
+
+<!-- Hero Banner -->
+<section class="relative bg-gradient-to-br from-slate-900 via-slate-800 to-slate-950 py-12 sm:py-16 px-4 sm:px-6 lg:px-8 border-b border-slate-800 overflow-hidden">
+  <div class="max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between gap-10 relative z-10">
+    <div class="text-center md:text-left space-y-5 max-w-2xl">
+      <div class="flex flex-wrap justify-center md:justify-start gap-2">
+        <span class="inline-block px-3.5 py-1 rounded-full text-xs font-bold uppercase tracking-wider bg-indigo-500/15 text-indigo-300 border border-indigo-400/30">Нова Колекция 2026</span>
+        <span class="inline-block px-3.5 py-1 rounded-full text-xs font-bold uppercase tracking-wider bg-amber-500/15 text-amber-300 border border-amber-400/30">20 Премиум Марки</span>
+      </div>
+      <h2 class="text-3xl sm:text-5xl font-extrabold tracking-tight text-white leading-tight">
+        Добре дошли в <span class="text-blue-500">ShoesCorner.bg</span>
+      </h2>
+      <p class="text-slate-300 text-base sm:text-lg leading-relaxed">Открийте 20 световни марки — от спортни и стрийт икони като <strong>Nike, Adidas Yeezy, New Balance, Jordan</strong> и <strong>Bucketfeet</strong>, до италиански и английски лукс от <strong>Sergio Rossi, Stefano Bemer, Gravati</strong> и <strong>Sanders &amp; Sanders Ltd.</strong></p>
+      <div class="flex flex-wrap justify-center md:justify-start gap-3 pt-2">
+        <button onclick="filterBrand('all')" class="px-6 py-3 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white font-bold shadow-lg transition">Разгледай всички 20 марки</button>
+        <a href="#kidsSection" class="px-5 py-3 rounded-xl bg-gradient-to-r from-sky-600 to-pink-600 hover:opacity-95 text-white font-bold shadow-lg transition"><i class="fa-solid fa-children mr-1.5"></i> Момчета &amp; Момичета</a>
+        <button onclick="filterBrand('Adidas Yeezy')" class="px-5 py-3 rounded-xl bg-slate-800 hover:bg-slate-700 text-white font-bold border border-slate-700 transition"><i class="fa-solid fa-fire text-amber-400 mr-1.5"></i> Adidas Yeezy</button>
+      </div>
+    </div>
+    <div class="relative w-full max-w-md aspect-[4/3] flex items-center justify-center">
+      <div class="absolute inset-0 bg-gradient-to-tr from-indigo-500/20 via-brand-cyan/20 to-brand-purple/20 rounded-full blur-3xl"></div>
+      <img src="https://images.unsplash.com/photo-1556906781-9a412961c28c?auto=format&fit=crop&w=800&q=80" alt="Маратонки" onerror="this.src='https://placehold.co/800x600/1e293b/f8fafc?text=ShoesCorner.bg'" class="relative z-10 w-full h-full object-cover rounded-2xl border border-slate-700/60 shadow-2xl">
+    </div>
+  </div>
+</section>
+
+<!-- Main Catalog Section -->
+<main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 flex-grow w-full">
+  <!-- Category & Brand Filter Header -->
+  <div class="bg-white dark:bg-slate-800/60 rounded-2xl border border-slate-200 dark:border-slate-700/70 p-5 sm:p-6 mb-8 shadow-sm">
+    <div class="flex flex-col md:flex-row items-start md:items-center justify-between gap-4 mb-4">
+      <div>
+        <div class="flex items-center gap-2.5">
+          <h3 id="currentCategoryTitle" class="text-2xl font-extrabold tracking-tight text-slate-900 dark:text-white">Всички обувки (20 марки)</h3>
+          <span id="productCountBadge" class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-indigo-500/15 text-indigo-400 border border-indigo-500/30">0 модела</span>
+        </div>
+        <p id="productCount" class="text-sm text-slate-500 dark:text-slate-400 mt-0.5">Зареждане на каталога...</p>
+      </div>
+      <!-- Audience (Men / Women) & Style Category Quick Filter -->
+      <div class="flex flex-col sm:flex-row flex-wrap items-start sm:items-center gap-2.5">
+        <div class="flex items-center gap-1.5 bg-slate-100 dark:bg-slate-900/90 p-1 rounded-xl border border-slate-200 dark:border-slate-700">
+          <button onclick="filterAdultAudience('all')" id="aud-all" class="aud-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-indigo-600 text-white shadow-sm transition">Всички (240)</button>
+          <button onclick="filterAdultAudience('men')" id="aud-men" class="aud-btn px-3 py-1.5 rounded-lg text-xs font-bold text-slate-600 dark:text-slate-300 hover:text-indigo-400 transition flex items-center gap-1"><i class="fa-solid fa-mars text-blue-400"></i> Мъже (120)</button>
+          <button onclick="filterAdultAudience('women')" id="aud-women" class="aud-btn px-3 py-1.5 rounded-lg text-xs font-bold text-slate-600 dark:text-slate-300 hover:text-rose-400 transition flex items-center gap-1"><i class="fa-solid fa-venus text-rose-400"></i> Жени (120)</button>
+        </div>
+        <div class="flex flex-wrap items-center gap-1.5">
+          <button onclick="filterStyleGroup('all')" id="style-all" class="style-group-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-indigo-600 text-white transition">Всички стилове</button>
+          <button onclick="filterStyleGroup('sport')" id="style-sport" class="style-group-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-slate-100 dark:bg-slate-900 text-slate-600 dark:text-slate-300 hover:border-indigo-400 border border-slate-200 dark:border-slate-700 transition">Спорт &amp; Стрийт</button>
+          <button onclick="filterStyleGroup('luxury')" id="style-luxury" class="style-group-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-slate-100 dark:bg-slate-900 text-slate-600 dark:text-slate-300 hover:border-indigo-400 border border-slate-200 dark:border-slate-700 transition">Лукс &amp; Официални</button>
+          <button onclick="filterStyleGroup('casual')" id="style-casual" class="style-group-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-slate-100 dark:bg-slate-900 text-slate-600 dark:text-slate-300 hover:border-indigo-400 border border-slate-200 dark:border-slate-700 transition">Ежедневни &amp; Арт</button>
+        </div>
+      </div>
+    </div>
+    <!-- Wrap-friendly 20-Brand Pill Selector -->
+    <div id="filterPills" class="flex flex-wrap items-center gap-2 pt-3 border-t border-slate-200 dark:border-slate-700/70"></div>
+  </div>
+
+  <!-- Main Product Grid -->
+  <div id="productGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8"></div>
+  <nav id="catalogPagination" class="flex flex-wrap items-center justify-center gap-2 mt-10" aria-label="Страници на каталога"></nav>
+
+  <!-- ========================================================= -->
+  <!-- BOYS & GIRLS DEDICATED KIDS SECTION (12 SHOES EACH = 24)  -->
+  <!-- ========================================================= -->
+  <section id="kidsSection" class="mt-20 pt-14 border-t border-slate-200 dark:border-slate-800">
+    <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
+      <div class="space-y-2 max-w-2xl">
+        <span class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full text-xs font-bold uppercase tracking-wider bg-gradient-to-r from-sky-500/15 to-pink-500/15 text-indigo-400 border border-indigo-400/30">
+          <i class="fa-solid fa-children"></i> Детска &amp; Юношеска Колекция (EU 28 – 38)
+        </span>
+        <h2 class="text-3xl sm:text-4xl font-extrabold tracking-tight text-slate-900 dark:text-white">
+          Секция Момчета &amp; Момичета
+        </h2>
+        <p class="text-slate-600 dark:text-slate-400 text-sm sm:text-base">
+          Специално подбрани 12 модела за момчета и 12 модела за момичета — леки, удобни и издръжливи за училище, спорт и игра.
+        </p>
+      </div>
+
+      <!-- View Switcher for Boys / Girls / Both -->
+      <div class="flex flex-wrap items-center gap-2 bg-slate-200/70 dark:bg-slate-800/90 p-1.5 rounded-2xl border border-slate-300 dark:border-slate-700 self-start">
+        <button onclick="filterKidsGender('both')" id="kids-tab-both" class="kids-tab-btn px-4 py-2 rounded-xl text-xs font-bold bg-indigo-600 text-white shadow transition">
+          Всички (24)
+        </button>
+        <button onclick="filterKidsGender('boys')" id="kids-tab-boys" class="kids-tab-btn px-4 py-2 rounded-xl text-xs font-bold text-slate-700 dark:text-slate-300 hover:bg-white/60 dark:hover:bg-slate-700 transition flex items-center gap-1.5">
+          <i class="fa-solid fa-child text-sky-400"></i> Момчета (12)
+        </button>
+        <button onclick="filterKidsGender('girls')" id="kids-tab-girls" class="kids-tab-btn px-4 py-2 rounded-xl text-xs font-bold text-slate-700 dark:text-slate-300 hover:bg-white/60 dark:hover:bg-slate-700 transition flex items-center gap-1.5">
+          <i class="fa-solid fa-child-dress text-pink-400"></i> Момичета (12)
+        </button>
+      </div>
+    </div>
+
+    <!-- BOYS SUBSECTION -->
+    <div id="boysBlock" class="mb-14">
+      <div class="flex items-center justify-between gap-4 mb-6 p-4 rounded-2xl bg-gradient-to-r from-sky-500/15 via-blue-500/10 to-transparent border border-sky-500/30">
+        <div class="flex items-center gap-3">
+          <div class="w-11 h-11 rounded-xl bg-sky-500 text-white flex items-center justify-center text-xl shadow-md">
+            <i class="fa-solid fa-child"></i>
+          </div>
+          <div>
+            <h3 class="text-xl sm:text-2xl font-extrabold text-slate-900 dark:text-white">Обувки за Момчета</h3>
+            <p class="text-xs text-slate-500 dark:text-slate-400">12 подбрани модела • Номера EU 28 – 38</p>
+          </div>
+        </div>
+        <span class="hidden sm:inline-flex items-center px-3 py-1 rounded-full text-xs font-bold bg-sky-500/20 text-sky-400 border border-sky-500/30">12 модела</span>
+      </div>
+      <div id="boysGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8"></div>
+    </div>
+
+    <!-- GIRLS SUBSECTION -->
+    <div id="girlsBlock">
+      <div class="flex items-center justify-between gap-4 mb-6 p-4 rounded-2xl bg-gradient-to-r from-pink-500/15 via-rose-500/10 to-transparent border border-pink-500/30">
+        <div class="flex items-center gap-3">
+          <div class="w-11 h-11 rounded-xl bg-pink-500 text-white flex items-center justify-center text-xl shadow-md">
+            <i class="fa-solid fa-child-dress"></i>
+          </div>
+          <div>
+            <h3 class="text-xl sm:text-2xl font-extrabold text-slate-900 dark:text-white">Обувки за Момичета</h3>
+            <p class="text-xs text-slate-500 dark:text-slate-400">12 подбрани модела • Номера EU 28 – 38</p>
+          </div>
+        </div>
+        <span class="hidden sm:inline-flex items-center px-3 py-1 rounded-full text-xs font-bold bg-pink-500/20 text-pink-400 border border-pink-500/30">12 модела</span>
+      </div>
+      <div id="girlsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8"></div>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- ORDINARY SECTION: WINTER BOOTS, FLIP FLOPS & SLIPPERS (12 MEN + 12 WOMEN = 24) -->
+  <!-- ===================================================================== -->
+  <section id="seasonalSection" class="mt-20 pt-14 border-t border-slate-200 dark:border-slate-800">
+    <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
+      <div class="space-y-2 max-w-2xl">
+        <span class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full text-xs font-bold uppercase tracking-wider bg-amber-500/15 text-amber-400 border border-amber-400/30">
+          <i class="fa-solid fa-layer-group"></i> Сезонна &amp; Домашна Колекция (24 модела)
+        </span>
+        <h2 class="text-3xl sm:text-4xl font-extrabold tracking-tight text-slate-900 dark:text-white">
+          Зимни Ботуши, Джапанки &amp; Чехли
+        </h2>
+        <p class="text-slate-600 dark:text-slate-400 text-sm sm:text-base">
+          Обикновена секция с 24 модела за всеки сезон и ежедневие — разделени поравно на 12 мъжки и 12 дамски предложения (зимни ботуши, джапанки и домашни чехли).
+        </p>
+      </div>
+
+      <!-- Audience & Type Filters -->
+      <div class="flex flex-col sm:flex-row flex-wrap items-start sm:items-center gap-2.5 self-start">
+        <div class="flex flex-wrap items-center gap-1.5 bg-slate-200/70 dark:bg-slate-800/90 p-1.5 rounded-2xl border border-slate-300 dark:border-slate-700">
+          <button onclick="filterSeasonalGender('both')" id="seasonal-tab-both" class="seasonal-tab-btn px-4 py-2 rounded-xl text-xs font-bold bg-indigo-600 text-white shadow transition">
+            Всички (24)
+          </button>
+          <button onclick="filterSeasonalGender('men')" id="seasonal-tab-men" class="seasonal-tab-btn px-4 py-2 rounded-xl text-xs font-bold text-slate-700 dark:text-slate-300 hover:bg-white/60 dark:hover:bg-slate-700 transition flex items-center gap-1.5">
+            <i class="fa-solid fa-mars text-blue-400"></i> Мъже (12)
+          </button>
+          <button onclick="filterSeasonalGender('women')" id="seasonal-tab-women" class="seasonal-tab-btn px-4 py-2 rounded-xl text-xs font-bold text-slate-700 dark:text-slate-300 hover:bg-white/60 dark:hover:bg-slate-700 transition flex items-center gap-1.5">
+            <i class="fa-solid fa-venus text-rose-400"></i> Жени (12)
+          </button>
+        </div>
+        <div class="flex flex-wrap items-center gap-1.5">
+          <button onclick="filterSeasonalType('all')" id="stype-all" class="stype-btn px-3 py-2 rounded-xl text-xs font-bold bg-amber-600 text-white transition">Всички видове</button>
+          <button onclick="filterSeasonalType('winter-boots')" id="stype-winter-boots" class="stype-btn px-3 py-2 rounded-xl text-xs font-bold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-700 hover:border-amber-400 transition">Зимни ботуши (8)</button>
+          <button onclick="filterSeasonalType('flip-flops')" id="stype-flip-flops" class="stype-btn px-3 py-2 rounded-xl text-xs font-bold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-700 hover:border-amber-400 transition">Джапанки (8)</button>
+          <button onclick="filterSeasonalType('slippers')" id="stype-slippers" class="stype-btn px-3 py-2 rounded-xl text-xs font-bold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-700 hover:border-amber-400 transition">Чехли (8)</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- MEN SUBSECTION (12 MODELS: 4 Winter Boots, 4 Flip Flops, 4 Slippers) -->
+    <div id="seasonalMenBlock" class="mb-14">
+      <div class="flex items-center justify-between gap-4 mb-6 p-4 rounded-2xl bg-gradient-to-r from-blue-500/15 via-indigo-500/10 to-transparent border border-blue-500/30">
+        <div class="flex items-center gap-3">
+          <div class="w-11 h-11 rounded-xl bg-blue-600 text-white flex items-center justify-center text-xl shadow-md">
+            <i class="fa-solid fa-mars"></i>
+          </div>
+          <div>
+            <h3 class="text-xl sm:text-2xl font-extrabold text-slate-900 dark:text-white">Мъжки Зимни Ботуши, Джапанки &amp; Чехли</h3>
+            <p class="text-xs text-slate-500 dark:text-slate-400">12 модела (4 зимни ботуши • 4 джапанки • 4 чехли) • Номера EU 40 – 45</p>
+          </div>
+        </div>
+        <span id="seasonalMenCountBadge" class="hidden sm:inline-flex items-center px-3 py-1 rounded-full text-xs font-bold bg-blue-500/20 text-blue-400 border border-blue-500/30">12 модела</span>
+      </div>
+      <div id="seasonalMenGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8"></div>
+    </div>
+
+    <!-- WOMEN SUBSECTION (12 MODELS: 4 Winter Boots, 4 Flip Flops, 4 Slippers) -->
+    <div id="seasonalWomenBlock">
+      <div class="flex items-center justify-between gap-4 mb-6 p-4 rounded-2xl bg-gradient-to-r from-rose-500/15 via-pink-500/10 to-transparent border border-rose-500/30">
+        <div class="flex items-center gap-3">
+          <div class="w-11 h-11 rounded-xl bg-rose-600 text-white flex items-center justify-center text-xl shadow-md">
+            <i class="fa-solid fa-venus"></i>
+          </div>
+          <div>
+            <h3 class="text-xl sm:text-2xl font-extrabold text-slate-900 dark:text-white">Дамски Зимни Ботуши, Джапанки &amp; Чехли</h3>
+            <p class="text-xs text-slate-500 dark:text-slate-400">12 модела (4 зимни ботуши • 4 джапанки • 4 чехли) • Номера EU 36 – 41</p>
+          </div>
+        </div>
+        <span id="seasonalWomenCountBadge" class="hidden sm:inline-flex items-center px-3 py-1 rounded-full text-xs font-bold bg-rose-500/20 text-rose-400 border border-rose-500/30">12 модела</span>
+      </div>
+      <div id="seasonalWomenGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8"></div>
+    </div>
+
+    <!-- CLICKABLE ||| MENU BUTTON FOR SPRING, SUMMER & FALL (MEN / WOMEN) -->
+    <div class="mt-14 pt-8 border-t border-slate-200 dark:border-slate-800 relative">
+      <div class="flex flex-wrap items-center justify-between gap-4">
+        <button
+          id="seasonsMenuBtn"
+          type="button"
+          onclick="toggleSeasonsMenu()"
+          aria-expanded="false"
+          aria-controls="seasonsMenuPanel"
+          class="inline-flex items-center gap-3 px-5 py-3 rounded-2xl bg-slate-900 dark:bg-indigo-600 hover:bg-slate-800 dark:hover:bg-indigo-500 text-white font-bold text-sm shadow-lg transition"
+        >
+          <span class="tracking-widest font-black text-base leading-none">|||</span>
+          <span>Пролет • Лято • Есен (Мъже / Жени)</span>
+          <i id="seasonsMenuChevron" class="fa-solid fa-chevron-down text-xs transition-transform"></i>
+        </button>
+
+        <button
+          type="button"
+          onclick="selectSeasonBlock('none')"
+          id="hideSeasonsBtn"
+          class="hidden px-4 py-2 rounded-xl bg-slate-200 dark:bg-slate-800 hover:bg-slate-300 dark:hover:bg-slate-700 text-xs font-bold text-slate-700 dark:text-slate-200 transition"
+        >
+          <i class="fa-solid fa-xmark mr-1"></i> Скрий секцията
+        </button>
+      </div>
+
+      <!-- Dropdown Panel -->
+      <div
+        id="seasonsMenuPanel"
+        class="hidden mt-3 p-4 rounded-2xl bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 shadow-2xl grid grid-cols-1 sm:grid-cols-2 gap-4 max-w-2xl"
+      >
+        <div class="space-y-2">
+          <p class="text-[11px] uppercase tracking-wider font-bold text-rose-500 px-2">
+            <i class="fa-solid fa-venus mr-1"></i> Жени
+          </p>
+          <button type="button" onclick="selectSeasonBlock('springWomenBlock')" class="w-full text-left px-3 py-2 rounded-xl hover:bg-emerald-500/15 text-sm font-semibold text-slate-800 dark:text-slate-100 flex items-center gap-2 transition">
+            <i class="fa-solid fa-seedling text-emerald-500 w-4"></i> Пролетни Дамски Обувки (24)
+          </button>
+          <button type="button" onclick="selectSeasonBlock('summerWomenBlock')" class="w-full text-left px-3 py-2 rounded-xl hover:bg-amber-500/15 text-sm font-semibold text-slate-800 dark:text-slate-100 flex items-center gap-2 transition">
+            <i class="fa-solid fa-sun text-amber-500 w-4"></i> Летни Дамски Обувки (24)
+          </button>
+          <button type="button" onclick="selectSeasonBlock('fallWomenBlock')" class="w-full text-left px-3 py-2 rounded-xl hover:bg-orange-500/15 text-sm font-semibold text-slate-800 dark:text-slate-100 flex items-center gap-2 transition">
+            <i class="fa-solid fa-leaf text-orange-500 w-4"></i> Есенни Дамски Обувки (24)
+          </button>
+        </div>
+
+        <div class="space-y-2">
+          <p class="text-[11px] uppercase tracking-wider font-bold text-blue-500 px-2">
+            <i class="fa-solid fa-mars mr-1"></i> Мъже
+          </p>
+          <button type="button" onclick="selectSeasonBlock('springMenBlock')" class="w-full text-left px-3 py-2 rounded-xl hover:bg-emerald-500/15 text-sm font-semibold text-slate-800 dark:text-slate-100 flex items-center gap-2 transition">
+            <i class="fa-solid fa-seedling text-emerald-500 w-4"></i> Пролетни Мъжки Обувки (24)
+          </button>
+          <button type="button" onclick="selectSeasonBlock('summerMenBlock')" class="w-full text-left px-3 py-2 rounded-xl hover:bg-amber-500/15 text-sm font-semibold text-slate-800 dark:text-slate-100 flex items-center gap-2 transition">
+            <i class="fa-solid fa-sun text-amber-500 w-4"></i> Летни Мъжки Обувки (24)
+          </button>
+          <button type="button" onclick="selectSeasonBlock('fallMenBlock')" class="w-full text-left px-3 py-2 rounded-xl hover:bg-orange-500/15 text-sm font-semibold text-slate-800 dark:text-slate-100 flex items-center gap-2 transition">
+            <i class="fa-solid fa-leaf text-orange-500 w-4"></i> Есенни Мъжки Обувки (24)
+          </button>
+        </div>
+
+        <div class="sm:col-span-2 pt-2 border-t border-slate-200 dark:border-slate-700">
+          <button type="button" onclick="selectSeasonBlock('all')" class="w-full py-2 rounded-xl bg-indigo-600/15 hover:bg-indigo-600/25 text-indigo-600 dark:text-indigo-300 text-xs font-bold transition">
+            Покажи всички 6 сезонни секции
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- WOMEN'S SEASONAL COLLECTIONS (Hidden by default) -->
+    <div id="springWomenBlock" class="mt-10 hidden">
+      <div class="flex items-center justify-between gap-4 mb-6 p-4 rounded-2xl bg-gradient-to-r from-emerald-500/15 via-emerald-500/10 to-transparent border border-emerald-500/30">
+        <div class="flex items-center gap-3">
+          <div class="w-11 h-11 rounded-xl bg-emerald-600 text-white flex items-center justify-center text-xl shadow-md">
+            <i class="fa-solid fa-seedling"></i>
+          </div>
+          <div>
+            <h3 class="text-xl sm:text-2xl font-extrabold text-slate-900 dark:text-white">Пролетни Дамски Обувки</h3>
+            <p class="text-xs text-slate-500 dark:text-slate-400">24 модела за пролетта • Леки маратонки, кецове, мокасини и обувки за всеки ден</p>
+          </div>
+        </div>
+        <span class="hidden sm:inline-flex items-center px-3 py-1 rounded-full text-xs font-bold bg-emerald-500/20 text-emerald-400 border border-emerald-500/30">24 модела</span>
+      </div>
+      <div id="springWomenGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8"></div>
+    </div>
+
+    <div id="summerWomenBlock" class="mt-10 hidden">
+      <div class="flex items-center justify-between gap-4 mb-6 p-4 rounded-2xl bg-gradient-to-r from-amber-500/15 via-amber-500/10 to-transparent border border-amber-500/30">
+        <div class="flex items-center gap-3">
+          <div class="w-11 h-11 rounded-xl bg-amber-600 text-white flex items-center justify-center text-xl shadow-md">
+            <i class="fa-solid fa-sun"></i>
+          </div>
+          <div>
+            <h3 class="text-xl sm:text-2xl font-extrabold text-slate-900 dark:text-white">Летни Дамски Обувки</h3>
+            <p class="text-xs text-slate-500 dark:text-slate-400">24 модела за лятото • Сандали, джапанки, леки кецове и обувки за топлите дни</p>
+          </div>
+        </div>
+        <span class="hidden sm:inline-flex items-center px-3 py-1 rounded-full text-xs font-bold bg-amber-500/20 text-amber-400 border border-amber-500/30">24 модела</span>
+      </div>
+      <div id="summerWomenGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8"></div>
+    </div>
+
+    <div id="fallWomenBlock" class="mt-10 hidden">
+      <div class="flex items-center justify-between gap-4 mb-6 p-4 rounded-2xl bg-gradient-to-r from-orange-500/15 via-orange-500/10 to-transparent border border-orange-500/30">
+        <div class="flex items-center gap-3">
+          <div class="w-11 h-11 rounded-xl bg-orange-600 text-white flex items-center justify-center text-xl shadow-md">
+            <i class="fa-solid fa-leaf"></i>
+          </div>
+          <div>
+            <h3 class="text-xl sm:text-2xl font-extrabold text-slate-900 dark:text-white">Есенни Дамски Обувки</h3>
+            <p class="text-xs text-slate-500 dark:text-slate-400">24 модела за есента • Боти, кецове, кожени обувки и удобни модели за прохладно време</p>
+          </div>
+        </div>
+        <span class="hidden sm:inline-flex items-center px-3 py-1 rounded-full text-xs font-bold bg-orange-500/20 text-orange-400 border border-orange-500/30">24 модела</span>
+      </div>
+      <div id="fallWomenGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8"></div>
+    </div>
+
+    <!-- MEN'S SEASONAL COLLECTIONS (Hidden by default) -->
+    <div id="springMenBlock" class="mt-10 hidden">
+      <div class="flex items-center gap-3 mb-6 p-4 rounded-2xl bg-gradient-to-r from-emerald-500/15 to-transparent border border-emerald-500/30">
+        <div class="w-11 h-11 rounded-xl bg-emerald-600 text-white flex items-center justify-center text-xl"><i class="fa-solid fa-mars"></i></div>
+        <div><h3 class="text-xl sm:text-2xl font-extrabold text-slate-900 dark:text-white">Пролетни Мъжки Обувки</h3><p class="text-xs text-slate-500 dark:text-slate-400">24 модела • Маратонки, кецове и ежедневни обувки</p></div>
+      </div>
+      <div id="springMenGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8"></div>
+    </div>
+
+    <div id="summerMenBlock" class="mt-10 hidden">
+      <div class="flex items-center gap-3 mb-6 p-4 rounded-2xl bg-gradient-to-r from-amber-500/15 to-transparent border border-amber-500/30">
+        <div class="w-11 h-11 rounded-xl bg-amber-600 text-white flex items-center justify-center text-xl"><i class="fa-solid fa-mars"></i></div>
+        <div><h3 class="text-xl sm:text-2xl font-extrabold text-slate-900 dark:text-white">Летни Мъжки Обувки</h3><p class="text-xs text-slate-500 dark:text-slate-400">24 модела • Сандали, джапанки и леки обувки</p></div>
+      </div>
+      <div id="summerMenGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8"></div>
+    </div>
+
+    <div id="fallMenBlock" class="mt-10 hidden">
+      <div class="flex items-center gap-3 mb-6 p-4 rounded-2xl bg-gradient-to-r from-orange-500/15 to-transparent border border-orange-500/30">
+        <div class="w-11 h-11 rounded-xl bg-orange-600 text-white flex items-center justify-center text-xl"><i class="fa-solid fa-mars"></i></div>
+        <div><h3 class="text-xl sm:text-2xl font-extrabold text-slate-900 dark:text-white">Есенни Мъжки Обувки</h3><p class="text-xs text-slate-500 dark:text-slate-400">24 модела • Боти, кецове и кожени обувки</p></div>
+      </div>
+      <div id="fallMenGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8"></div>
+    </div>
+  </section>
+
+  <!-- Brand Story, Footwear History & Employers Interactive Section -->
+  <section id="aboutSections" class="mt-20 pt-12 border-t border-slate-200 dark:border-slate-800">
+    <div class="text-center max-w-3xl mx-auto mb-10 space-y-3">
+      <span class="inline-block px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider bg-brand-purple/15 text-brand-purple border border-brand-purple/30">Наследство &amp; Екип</span>
+      <h2 class="text-3xl sm:text-4xl font-extrabold tracking-tight text-slate-900 dark:text-white">Повече от онлайн магазин за обувки</h2>
+      <p class="text-slate-600 dark:text-slate-400 text-sm sm:text-base">Запознайте се с пътя на ShoesCorner.bg, еволюцията на обувките през вековете и хората, които стоят зад успеха ни.</p>
+    </div>
+
+    <!-- Interactive Section Tabs -->
+    <div class="flex flex-wrap justify-center gap-3 mb-10">
+      <button onclick="openAboutTab('store-history')" id="tab-store-history" class="about-tab-btn px-5 py-3 rounded-2xl text-sm font-bold flex items-center gap-2 transition shadow-md bg-indigo-600 text-white">
+        <i class="fa-solid fa-store"></i> История на магазина
+      </button>
+      <button onclick="openAboutTab('shoes-history')" id="tab-shoes-history" class="about-tab-btn px-5 py-3 rounded-2xl text-sm font-bold flex items-center gap-2 transition bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700 hover:border-slate-400">
+        <i class="fa-solid fa-timeline text-brand-gold"></i> История на обувките
+      </button>
+      <button onclick="openAboutTab('employers')" id="tab-employers" class="about-tab-btn px-5 py-3 rounded-2xl text-sm font-bold flex items-center gap-2 transition bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700 hover:border-slate-400">
+        <i class="fa-solid fa-users-gear text-brand-cyan"></i> Нашите работодатели
+      </button>
+    </div>
+
+    <!-- TAB 1: История на магазина -->
+    <div id="panel-store-history" class="about-panel bg-white dark:bg-slate-800/70 rounded-3xl border border-slate-200 dark:border-slate-700/70 p-6 sm:p-10 shadow-xl">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+        <div class="lg:col-span-7 space-y-5">
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-indigo-500/15 text-indigo-400 text-xs font-bold">
+            <i class="fa-solid fa-flag-checkered"></i> Основан в България • Над 50,000 доволни клиенти
+          </div>
+          <h3 class="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white">История на сайта ShoesCorner.bg — от малък бутик до онлайн платформа</h3>
+          <p class="text-slate-600 dark:text-slate-300 leading-relaxed">
+            <strong>ShoesCorner.bg</strong> стартира през 2016 г. като малък, но страстен снийкър бутик, създаден от колекционери и почитатели на уличната култура. Нашата мисия още от първия ден беше ясна: да предложим 100% автентични, лимитирани и класически модели обувки в България без компромис в качеството и обслужването.
+          </p>
+          <p class="text-slate-600 dark:text-slate-300 leading-relaxed">
+            С течение на годините разширихме каталога си с 20 световни марки — включително <strong>Nike, Jordan, Adidas, Adidas Yeezy, Adidas Kampung, New Balance, Puma, Skechers, Geox, Baldinini, K-Swiss, KangaRoos, Holo, H&amp;M, Northwave, Bucketfeet</strong>, както и майсторски обувки от <strong>Gravati, Sanders &amp; Sanders Ltd., Sergio Rossi</strong> и <strong>Stefano Bemer</strong>.
+          </p>
+          <div class="grid grid-cols-3 gap-4 pt-3">
+            <div class="p-4 rounded-2xl bg-slate-100 dark:bg-slate-900/80 border border-slate-200 dark:border-slate-700 text-center">
+              <span class="block text-2xl sm:text-3xl font-black text-indigo-500">2016</span>
+              <span class="text-xs text-slate-500 dark:text-slate-400">Година на старт</span>
+            </div>
+            <div class="p-4 rounded-2xl bg-slate-100 dark:bg-slate-900/80 border border-slate-200 dark:border-slate-700 text-center">
+              <span class="block text-2xl sm:text-3xl font-black text-brand-gold">20</span>
+              <span class="text-xs text-slate-500 dark:text-slate-400">Световни марки</span>
+            </div>
+            <div class="p-4 rounded-2xl bg-slate-100 dark:bg-slate-900/80 border border-slate-200 dark:border-slate-700 text-center">
+              <span class="block text-2xl sm:text-3xl font-black text-brand-neon">99.4%</span>
+              <span class="text-xs text-slate-500 dark:text-slate-400">Положителни отзиви</span>
+            </div>
+          </div>
+        </div>
+        <div class="lg:col-span-5 space-y-4">
+          <div class="relative rounded-2xl overflow-hidden shadow-lg aspect-[4/3]">
+            <img src="https://images.unsplash.com/photo-1552346154-21d32810aba3?auto=format&fit=crop&w=800&q=80" alt="Шоурум ShoesCorner" onerror="this.src='https://placehold.co/800x600/1e293b/f8fafc?text=ShoesCorner+Store'" class="w-full h-full object-cover">
+            <div class="absolute inset-0 bg-gradient-to-t from-slate-950/80 via-transparent to-transparent flex items-end p-5">
+              <p class="text-white text-sm font-semibold"><i class="fa-solid fa-location-dot text-indigo-400 mr-1.5"></i> Модерен шоурум и логистичен център в България</p>
+            </div>
+          </div>
+          <div class="p-4 rounded-2xl bg-slate-100 dark:bg-slate-900/80 border border-slate-200 dark:border-slate-700 space-y-2">
+            <h4 class="font-bold text-sm text-slate-900 dark:text-white"><i class="fa-solid fa-award text-brand-gold mr-1.5"></i> Нашите ключови етапи:</h4>
+            <ul class="text-xs text-slate-600 dark:text-slate-400 space-y-1.5">
+              <li><strong class="text-slate-800 dark:text-slate-200">2016:</strong> Отваряне на първия физически магазин за лимитирани маратонки.</li>
+              <li><strong class="text-slate-800 dark:text-slate-200">2019:</strong> Стартиране на онлайн платформата ShoesCorner.bg с национално покритие.</li>
+              <li><strong class="text-slate-800 dark:text-slate-200">2023:</strong> Официално партньорство с европейски дистрибутори на италиански и английски марки.</li>
+              <li><strong class="text-slate-800 dark:text-slate-200">2026:</strong> Разширяване до 20 световни марки и специална детска секция за момчета и момичета.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- TAB 2: История на обувките -->
+    <div id="panel-shoes-history" class="about-panel hidden bg-white dark:bg-slate-800/70 rounded-3xl border border-slate-200 dark:border-slate-700/70 p-6 sm:p-10 shadow-xl">
+      <div class="max-w-3xl mb-8">
+        <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-brand-gold/15 text-brand-gold text-xs font-bold mb-3">
+          <i class="fa-solid fa-hourglass-half"></i> От древността до смарт технологиите
+        </span>
+        <h3 class="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white mb-2">История на обувките: Еволюция на стила и комфорта</h3>
+        <p class="text-slate-600 dark:text-slate-300 text-sm sm:text-base">
+          Обувките са преминали през хилядолетия трансформация — от обикновена защита на стъпалото от суровия терен до символ на социален статус, спортни постижения и иновативен дизайн.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+        <div class="p-5 rounded-2xl bg-slate-100 dark:bg-slate-900/90 border border-slate-200 dark:border-slate-700 flex flex-col justify-between">
+          <div>
+            <div class="w-11 h-11 rounded-xl bg-amber-500/20 text-amber-500 flex items-center justify-center text-lg font-bold mb-4">
+              <i class="fa-solid fa-monument"></i>
+            </div>
+            <span class="text-xs font-bold uppercase tracking-wider text-amber-500">3500 г. пр.н.е. – XVIII век</span>
+            <h4 class="text-lg font-bold text-slate-900 dark:text-white mt-1 mb-2">Древни сандали и занаятчийска кожа</h4>
+            <p class="text-xs text-slate-600 dark:text-slate-400 leading-relaxed">
+              Най-старите запазени кожени обувки са създадени за защита от студ и камъни. През Ренесанса ръчно шитите кожени модели се превърнали в белег на аристокрацията — традиция, която днес продължават майстори като Stefano Bemer и Gravati.
+            </p>
+          </div>
+          <div class="mt-4 pt-3 border-t border-slate-200 dark:border-slate-800 text-[11px] font-semibold text-slate-500">Ключов материал: Естествена кожа &amp; Goodyear welt</div>
+        </div>
+
+        <div class="p-5 rounded-2xl bg-slate-100 dark:bg-slate-900/90 border border-slate-200 dark:border-slate-700 flex flex-col justify-between">
+          <div>
+            <div class="w-11 h-11 rounded-xl bg-sky-500/20 text-sky-400 flex items-center justify-center text-lg font-bold mb-4">
+              <i class="fa-solid fa-industry"></i>
+            </div>
+            <span class="text-xs font-bold uppercase tracking-wider text-sky-400">1839 – 1960-те години</span>
+            <h4 class="text-lg font-bold text-slate-900 dark:text-white mt-1 mb-2">Вулканизираната гума и първите маратонки</h4>
+            <p class="text-xs text-slate-600 dark:text-slate-400 leading-relaxed">
+              Откриването на вулканизацията на каучука позволява създаването на гъвкави и безшумни подметки. Появяват се първите специализирани обувки за тенис, бягане и тежки терени — от K-Swiss до легендарните каучукови Adidas Kampung.
+            </p>
+          </div>
+          <div class="mt-4 pt-3 border-t border-slate-200 dark:border-slate-800 text-[11px] font-semibold text-slate-500">Ключова иновация: Вулканизиран каучук</div>
+        </div>
+
+        <div class="p-5 rounded-2xl bg-slate-100 dark:bg-slate-900/90 border border-slate-200 dark:border-slate-700 flex flex-col justify-between">
+          <div>
+            <div class="w-11 h-11 rounded-xl bg-purple-500/20 text-purple-400 flex items-center justify-center text-lg font-bold mb-4">
+              <i class="fa-solid fa-basketball"></i>
+            </div>
+            <span class="text-xs font-bold uppercase tracking-wider text-purple-400">1979 – 2010-те години</span>
+            <h4 class="text-lg font-bold text-slate-900 dark:text-white mt-1 mb-2">Златната ера на снийкър културата</h4>
+            <p class="text-xs text-slate-600 dark:text-slate-400 leading-relaxed">
+              Дебютът на въздушните възглавници Nike Air, феноменът Air Jordan, класиките на New Balance и колаборациите Adidas Yeezy превръщат спортните обувки в глобален моден и арт феномен.
+            </p>
+          </div>
+          <div class="mt-4 pt-3 border-t border-slate-200 dark:border-slate-800 text-[11px] font-semibold text-slate-500">Ключова иновация: Air, Boost &amp; ENCAP</div>
+        </div>
+
+        <div class="p-5 rounded-2xl bg-slate-100 dark:bg-slate-900/90 border border-slate-200 dark:border-slate-700 flex flex-col justify-between">
+          <div>
+            <div class="w-11 h-11 rounded-xl bg-brand-cyan/20 text-brand-cyan flex items-center justify-center text-lg font-bold mb-4">
+              <i class="fa-solid fa-microchip"></i>
+            </div>
+            <span class="text-xs font-bold uppercase tracking-wider text-brand-cyan">2015 г. – Днес (2026)</span>
+            <h4 class="text-lg font-bold text-slate-900 dark:text-white mt-1 mb-2">Дишащи мембрани, арт принтове и еко дизайн</h4>
+            <p class="text-xs text-slate-600 dark:text-slate-400 leading-relaxed">
+              Съвременните обувки съчетават биомеханика, дишащи мембрани (Geox), авторски илюстрации (Bucketfeet), зимни и колоездачни технологии (Northwave) и рециклирани материали за всеки стил и възраст.
+            </p>
+          </div>
+          <div class="mt-4 pt-3 border-t border-slate-200 dark:border-slate-800 text-[11px] font-semibold text-slate-500">Ключова иновация: Дишащи подметки &amp; 3D плетки</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- TAB 3: Нашите работодатели -->
+    <div id="panel-employers" class="about-panel hidden bg-white dark:bg-slate-800/70 rounded-3xl border border-slate-200 dark:border-slate-700/70 p-6 sm:p-10 shadow-xl">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
+        <div class="max-w-2xl">
+          <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-brand-cyan/15 text-brand-cyan text-xs font-bold mb-3">
+            <i class="fa-solid fa-handshake"></i> Ръководство, Партньори &amp; Кариери
+          </span>
+          <h3 class="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white mb-2">Нашите работодатели и ръководен екип</h3>
+          <p class="text-slate-600 dark:text-slate-300 text-sm sm:text-base">
+            Зад ShoesCorner.bg стоят опитни предприемачи, специалисти по електронна търговия и международни бранд партньори, които изграждат модерна работна среда с грижа за всеки служител.
+          </p>
+        </div>
+        <button onclick="showToast('Изпратете автобиография на careers@shoescorner.bg')" class="px-5 py-3 rounded-xl bg-brand-cyan hover:bg-cyan-600 text-slate-950 font-bold text-sm transition shrink-0">
+          <i class="fa-solid fa-briefcase mr-1.5"></i> Стани част от екипа
+        </button>
+      </div>
+
+      <!-- Leadership / Employers Cards -->
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
+        <div class="p-6 rounded-2xl bg-slate-100 dark:bg-slate-900/90 border border-slate-200 dark:border-slate-700 space-y-4">
+          <div class="flex items-center gap-4">
+            <div class="w-14 h-14 rounded-2xl bg-gradient-to-tr from-indigo-500 to-purple-600 flex items-center justify-center text-white font-black text-xl shadow-md">АД</div>
+            <div>
+              <h4 class="font-bold text-lg text-slate-900 dark:text-white">Александър Димитров</h4>
+              <p class="text-xs font-semibold text-indigo-400">Основател &amp; Изпълнителен директор</p>
+            </div>
+          </div>
+          <p class="text-xs text-slate-600 dark:text-slate-400 leading-relaxed">
+            С над 12 години опит в спортната индустрия и ритейл мениджмънта. Отговаря за стратегическото развитие на ShoesCorner.bg и директните договори с официалните представители на Nike, Jordan, Adidas Yeezy и New Balance.
+          </p>
+          <div class="flex items-center gap-2 text-xs text-slate-500">
+            <span class="px-2.5 py-1 rounded-lg bg-slate-200 dark:bg-slate-800">Стратегия</span>
+            <span class="px-2.5 py-1 rounded-lg bg-slate-200 dark:bg-slate-800">Бранд партньорства</span>
+          </div>
+        </div>
+
+        <div class="p-6 rounded-2xl bg-slate-100 dark:bg-slate-900/90 border border-slate-200 dark:border-slate-700 space-y-4">
+          <div class="flex items-center gap-4">
+            <div class="w-14 h-14 rounded-2xl bg-gradient-to-tr from-brand-cyan to-brand-purple flex items-center justify-center text-white font-black text-xl shadow-md">ЕК</div>
+            <div>
+              <h4 class="font-bold text-lg text-slate-900 dark:text-white">Елена Ковачева</h4>
+              <p class="text-xs font-semibold text-brand-cyan">Оперативен директор &amp; HR мениджър</p>
+            </div>
+          </div>
+          <p class="text-xs text-slate-600 dark:text-slate-400 leading-relaxed">
+            Ръководи логистичния център, клиентското обслужване и политиката за развитие на персонала. Внедрява програми за обучение, гъвкаво работно време и социални придобивки за над 45 служители в компанията.
+          </p>
+          <div class="flex items-center gap-2 text-xs text-slate-500">
+            <span class="px-2.5 py-1 rounded-lg bg-slate-200 dark:bg-slate-800">Човешки ресурси</span>
+            <span class="px-2.5 py-1 rounded-lg bg-slate-200 dark:bg-slate-800">Логистика</span>
+          </div>
+        </div>
+
+        <div class="p-6 rounded-2xl bg-slate-100 dark:bg-slate-900/90 border border-slate-200 dark:border-slate-700 space-y-4">
+          <div class="flex items-center gap-4">
+            <div class="w-14 h-14 rounded-2xl bg-gradient-to-tr from-brand-neon to-emerald-600 flex items-center justify-center text-white font-black text-xl shadow-md">МС</div>
+            <div>
+              <h4 class="font-bold text-lg text-slate-900 dark:text-white">Мартин Стоянов</h4>
+              <p class="text-xs font-semibold text-brand-neon">Ръководител „Продуктова селекция“</p>
+            </div>
+          </div>
+          <p class="text-xs text-slate-600 dark:text-slate-400 leading-relaxed">
+            Експерт по автентикация и селекция на луксозни и занаятчийски марки като Stefano Bemer, Sergio Rossi, Gravati и Sanders &amp; Sanders Ltd., както и детската колекция за момчета и момичета.
+          </p>
+          <div class="flex items-center gap-2 text-xs text-slate-500">
+            <span class="px-2.5 py-1 rounded-lg bg-slate-200 dark:bg-slate-800">Селекция</span>
+            <span class="px-2.5 py-1 rounded-lg bg-slate-200 dark:bg-slate-800">Качество</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Workplace Benefits & Official Partners Strip -->
+      <div class="p-5 rounded-2xl bg-gradient-to-r from-slate-900 via-slate-800 to-slate-900 text-white border border-slate-700 flex flex-col lg:flex-row items-start lg:items-center justify-between gap-4">
+        <div class="space-y-1">
+          <h4 class="font-bold text-base text-brand-gold"><i class="fa-solid fa-star mr-1.5"></i> Защо да работите в ShoesCorner.bg?</h4>
+          <p class="text-xs text-slate-300">Конкурентно възнаграждение, допълнително здравно осигуряване, ваучери за храна, 40% отстъпка за служители на всички 20 марки и възможност за кариерно израстване.</p>
+        </div>
+        <div class="flex flex-wrap gap-2 text-xs font-semibold shrink-0">
+          <span class="px-3 py-1.5 rounded-xl bg-slate-800 border border-slate-700 text-emerald-400"><i class="fa-solid fa-check mr-1"></i> Коректен работодател</span>
+          <span class="px-3 py-1.5 rounded-xl bg-slate-800 border border-slate-700 text-sky-400"><i class="fa-solid fa-check mr-1"></i> Обучения &amp; сертификати</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- RETURN & EXCHANGE SHOES SECTION (At the Bottom above Footer) -->
+  <section id="returnsSection" class="mt-20 pt-12 border-t border-slate-200 dark:border-slate-800">
+    <div class="bg-white dark:bg-slate-800/80 rounded-3xl border border-slate-200 dark:border-slate-700/80 p-6 sm:p-10 shadow-xl">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+        <!-- Policy & Instructions Column -->
+        <div class="lg:col-span-5 space-y-5">
+          <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-500/15 text-emerald-500 dark:text-emerald-400 text-xs font-bold">
+            <i class="fa-solid fa-rotate-left"></i> 14-дневно право на връщане и замяна
+          </span>
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white leading-tight">
+            Връщане и замяна на обувки
+          </h2>
+          <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+            Не уцелихте точния номер или желаете да върнете поръчаните обувки? В <strong>ShoesCorner.bg</strong> можете да заявите безпроблемно връщане или замяна за друг размер в рамките на <strong>14 календарни дни</strong> от получаването.
+          </p>
+
+          <div class="space-y-3 pt-2">
+            <div class="flex items-start gap-3 p-3.5 rounded-2xl bg-slate-100 dark:bg-slate-900/80 border border-slate-200 dark:border-slate-700">
+              <div class="w-9 h-9 rounded-xl bg-indigo-500/15 text-indigo-400 flex items-center justify-center shrink-0 mt-0.5"><i class="fa-solid fa-box-open"></i></div>
+              <div>
+                <h4 class="text-sm font-bold text-slate-900 dark:text-white">1. Запазен търговски вид</h4>
+                <p class="text-xs text-slate-500 dark:text-slate-400">Обувките трябва да бъдат без следи от носене навън, в оригиналната си кутия и с приложени етикети.</p>
+              </div>
+            </div>
+            <div class="flex items-start gap-3 p-3.5 rounded-2xl bg-slate-100 dark:bg-slate-900/80 border border-slate-200 dark:border-slate-700">
+              <div class="w-9 h-9 rounded-xl bg-amber-500/15 text-amber-400 flex items-center justify-center shrink-0 mt-0.5"><i class="fa-solid fa-arrow-right-arrow-left"></i></div>
+              <div>
+                <h4 class="text-sm font-bold text-slate-900 dark:text-white">2. Безплатна замяна на номер</h4>
+                <p class="text-xs text-slate-500 dark:text-slate-400">При замяна за по-малък или по-голям номер (EU 28–45), изпращаме новия размер веднага след получаване на пратката.</p>
+              </div>
+            </div>
+            <div class="flex items-start gap-3 p-3.5 rounded-2xl bg-slate-100 dark:bg-slate-900/80 border border-slate-200 dark:border-slate-700">
+              <div class="w-9 h-9 rounded-xl bg-emerald-500/15 text-emerald-400 flex items-center justify-center shrink-0 mt-0.5"><i class="fa-solid fa-wallet"></i></div>
+              <div>
+                <h4 class="text-sm font-bold text-slate-900 dark:text-white">3. Възстановяване до 3 работни дни</h4>
+                <p class="text-xs text-slate-500 dark:text-slate-400">Сумата се възстановява по банкова сметка или карта в срок до 3 работни дни след преглед на пратката.</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Quick Fill from Recent Orders -->
+          <div id="recentOrdersBox" class="hidden p-4 rounded-2xl bg-indigo-500/10 border border-indigo-500/30 space-y-2">
+            <p class="text-xs font-bold text-indigo-400"><i class="fa-solid fa-clock-rotate-left mr-1"></i> Вашите скорошни поръчки (кликнете за попълване):</p>
+            <div id="recentOrdersList" class="flex flex-wrap gap-2"></div>
+          </div>
+        </div>
+
+        <!-- Interactive Return / Exchange Form Column -->
+        <div class="lg:col-span-7 bg-slate-50 dark:bg-slate-900/90 rounded-2xl border border-slate-200 dark:border-slate-700 p-6 sm:p-8">
+          <div id="returnFormContainer">
+            <h3 class="text-lg font-bold text-slate-900 dark:text-white mb-5 flex items-center gap-2">
+              <i class="fa-solid fa-file-signature text-indigo-500"></i> Онлайн заявка за връщане / замяна
+            </h3>
+            <form id="returnShoesForm" onsubmit="submitReturnRequest(event)" class="space-y-4">
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div>
+                  <label class="text-xs font-semibold text-slate-600 dark:text-slate-300">Номер на поръчка *</label>
+                  <input id="retOrderNumber" type="text" required placeholder="напр. SC-2026-4821" class="form-input text-sm">
+                </div>
+                <div>
+                  <label class="text-xs font-semibold text-slate-600 dark:text-slate-300">Имейл или телефон *</label>
+                  <input id="retContact" type="text" required placeholder="ivan@example.bg / 0888..." class="form-input text-sm">
+                </div>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                <div class="sm:col-span-2">
+                  <label class="text-xs font-semibold text-slate-600 dark:text-slate-300">Модел обувки *</label>
+                  <select id="retProductSelect" required class="form-input text-sm"></select>
+                </div>
+                <div>
+                  <label class="text-xs font-semibold text-slate-600 dark:text-slate-300">Закупен номер *</label>
+                  <select id="retCurrentSize" class="form-input text-sm">
+                    <option value="28">№ 28 (Детски)</option>
+                    <option value="30">№ 30 (Детски)</option>
+                    <option value="32">№ 32 (Детски)</option>
+                    <option value="34">№ 34 (Детски)</option>
+                    <option value="36">№ 36</option>
+                    <option value="37">№ 37</option>
+                    <option value="38">№ 38</option>
+                    <option value="39">№ 39</option>
+                    <option value="40">№ 40</option>
+                    <option value="41">№ 41</option>
+                    <option value="42" selected>№ 42</option>
+                    <option value="43">№ 43</option>
+                    <option value="44">№ 44</option>
+                    <option value="45">№ 45</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div>
+                  <label class="text-xs font-semibold text-slate-600 dark:text-slate-300">Желано действие *</label>
+                  <select id="retAction" onchange="toggleExchangeSizeField(this.value)" class="form-input text-sm">
+                    <option value="refund">Възстановяване на сумата</option>
+                    <option value="exchange">Замяна за друг номер</option>
+                  </select>
+                </div>
+                <div id="retNewSizeWrap" class="hidden">
+                  <label class="text-xs font-semibold text-indigo-400">Желан нов номер *</label>
+                  <select id="retNewSize" class="form-input text-sm border-indigo-500">
+                    <option value="28">№ 28 (Детски)</option>
+                    <option value="30">№ 30 (Детски)</option>
+                    <option value="32">№ 32 (Детски)</option>
+                    <option value="34">№ 34 (Детски)</option>
+                    <option value="36">№ 36</option>
+                    <option value="37">№ 37</option>
+                    <option value="38">№ 38</option>
+                    <option value="39">№ 39</option>
+                    <option value="40">№ 40</option>
+                    <option value="41">№ 41</option>
+                    <option value="42">№ 42</option>
+                    <option value="43" selected>№ 43</option>
+                    <option value="44">№ 44</option>
+                    <option value="45">№ 45</option>
+                  </select>
+                </div>
+                <div id="retReasonWrap">
+                  <label class="text-xs font-semibold text-slate-600 dark:text-slate-300">Причина за връщане *</label>
+                  <select id="retReason" class="form-input text-sm">
+                    <option value="Неподходящ размер (малки/големи)">Неподходящ размер (малки/големи)</option>
+                    <option value="Не ми допадат на живо">Не ми допадат на живо</option>
+                    <option value="Поръчах грешен модел/цвят">Поръчах грешен модел/цвят</option>
+                    <option value="Фабричен дефект / повредена кутия">Фабричен дефект / повредена кутия</option>
+                  </select>
+                </div>
+              </div>
+
+              <div id="retIbanWrap">
+                <label class="text-xs font-semibold text-slate-600 dark:text-slate-300">IBAN за възстановяване на сумата (по избор при плащане с карта)</label>
+                <input id="retIban" type="text" placeholder="BG00 XXXX 0000 0000 0000 00" class="form-input text-sm uppercase">
+              </div>
+
+              <div>
+                <label class="text-xs font-semibold text-slate-600 dark:text-slate-300">Допълнителен коментар</label>
+                <textarea id="retNotes" rows="2" placeholder="Опишете накратко детайли за пратката или удобен офис на Еконт/Спиди..." class="form-input text-sm"></textarea>
+              </div>
+
+              <button type="submit" class="w-full py-3.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold shadow-lg transition flex items-center justify-center gap-2">
+                <i class="fa-solid fa-paper-plane"></i> Изпрати заявка за връщане
+              </button>
+            </form>
+          </div>
+
+          <!-- Return Confirmation State -->
+          <div id="returnConfirmation" class="hidden text-center py-6 space-y-4">
+            <div class="w-16 h-16 rounded-2xl bg-emerald-500/20 text-emerald-400 flex items-center justify-center text-3xl mx-auto">
+              <i class="fa-solid fa-circle-check"></i>
+            </div>
+            <h4 class="text-xl font-extrabold text-slate-900 dark:text-white">Заявката за връщане е регистрирана!</h4>
+            <p class="text-sm text-slate-600 dark:text-slate-300 max-w-md mx-auto" id="returnConfirmSummary"></p>
+            <div class="inline-block px-5 py-3 rounded-2xl bg-slate-200 dark:bg-slate-800 border border-slate-300 dark:border-slate-700">
+              <span class="block text-[11px] uppercase tracking-wider text-slate-500">Код за проследяване на връщане</span>
+              <span id="returnTrackingCode" class="text-xl font-black text-emerald-500 tracking-wider">RET-2026-0000</span>
+            </div>
+            <p class="text-xs text-slate-500">Изпратете пратката с опция „Преглед“ до централния склад на ShoesCorner.bg (гр. София, бул. Цариградско шосе 115).</p>
+            <div class="pt-2">
+              <button onclick="resetReturnForm()" class="px-5 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-white text-xs font-bold transition">Нова заявка за връщане</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- ADMIN LOGIN MODAL -->
+<div id="adminLoginModal" class="fixed inset-0 bg-slate-950/90 backdrop-blur-sm z-[70] hidden items-center justify-center p-4" role="dialog" aria-modal="true" aria-labelledby="adminLoginHeading">
+  <div class="w-full max-w-md rounded-3xl overflow-hidden border border-amber-400/30 bg-white dark:bg-slate-900 shadow-2xl">
+    <div class="p-6 bg-gradient-to-br from-slate-950 via-slate-900 to-amber-950 text-white relative">
+      <button onclick="closeModal('adminLoginModal')" class="absolute right-4 top-4 w-9 h-9 rounded-xl bg-white/10 hover:bg-white/20" aria-label="Затвори"><i class="fa-solid fa-xmark"></i></button>
+      <div class="w-12 h-12 rounded-2xl bg-amber-400/15 border border-amber-300/30 flex items-center justify-center text-amber-300 text-xl mb-4"><i class="fa-solid fa-shield-halved"></i></div>
+      <h2 id="adminLoginHeading" class="text-xl font-black">Администраторски вход</h2>
+      <p class="text-xs text-slate-300 mt-1">Влезте с администраторски достъп до ShoesCorner.bg</p>
+    </div>
+    <form class="p-6 space-y-4" onsubmit="handleAdminLogin(event)">
+      <div id="adminLoginError" class="hidden p-3 rounded-xl bg-rose-500/10 border border-rose-500/30 text-rose-500 text-xs font-semibold"></div>
+      <div><label for="adminEmail" class="text-xs font-semibold text-slate-600 dark:text-slate-300">Администраторски имейл</label><input id="adminEmail" type="email" required autocomplete="username" class="form-input text-sm" placeholder="admin@shoescorner.bg"></div>
+      <div><label for="adminPassword" class="text-xs font-semibold text-slate-600 dark:text-slate-300">Парола</label><input id="adminPassword" type="password" required autocomplete="current-password" class="form-input text-sm" placeholder="Въведете парола"></div>
+      <button type="submit" class="w-full py-3 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-extrabold text-sm transition"><i class="fa-solid fa-lock-open mr-2"></i>Вход като администратор</button>
+      <p class="text-[11px] leading-relaxed text-slate-500 dark:text-slate-400">Демо режим: данните за вход са зададени в JavaScript кода. За реален онлайн магазин е необходим сървърен вход и защитена база данни.</p>
+    </form>
+  </div>
+</div>
+
+<!-- ADMIN DASHBOARD -->
+<div id="adminDashboardModal" class="fixed inset-0 bg-slate-950/90 backdrop-blur-sm z-[70] hidden items-center justify-center p-3 sm:p-5" role="dialog" aria-modal="true" aria-labelledby="adminDashboardHeading">
+  <div class="w-full max-w-5xl max-h-[92vh] overflow-y-auto rounded-3xl border border-slate-700 bg-slate-100 dark:bg-slate-900 shadow-2xl">
+    <div class="sticky top-0 z-10 p-5 sm:p-6 bg-slate-950 text-white flex items-center justify-between gap-3">
+      <div class="flex items-center gap-3"><span class="w-11 h-11 rounded-xl bg-amber-400/15 text-amber-300 flex items-center justify-center text-xl"><i class="fa-solid fa-shield-halved"></i></span><div><h2 id="adminDashboardHeading" class="font-black text-lg">Административен панел</h2><p class="text-xs text-slate-400">ShoesCorner.bg • Управление</p></div></div>
+      <div class="flex items-center gap-2"><button onclick="logoutAdmin()" class="px-3 py-2 rounded-xl bg-rose-500/15 text-rose-300 hover:bg-rose-500/25 text-xs font-bold"><i class="fa-solid fa-right-from-bracket mr-1"></i>Изход</button><button onclick="closeModal('adminDashboardModal')" class="w-9 h-9 rounded-xl bg-slate-800 hover:bg-slate-700" aria-label="Затвори"><i class="fa-solid fa-xmark"></i></button></div>
+    </div>
+    <div class="p-5 sm:p-6 space-y-6">
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+        <div class="p-4 rounded-2xl bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700"><p class="text-xs text-slate-500">Регистрирани клиенти</p><p id="adminCustomerCount" class="text-3xl font-black text-indigo-500 mt-1">0</p></div>
+        <div class="p-4 rounded-2xl bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700"><p class="text-xs text-slate-500">Поръчки</p><p id="adminOrderCount" class="text-3xl font-black text-amber-500 mt-1">0</p></div>
+        <div class="p-4 rounded-2xl bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700"><p class="text-xs text-slate-500">Продукти в каталога</p><p id="adminProductCount" class="text-3xl font-black text-emerald-500 mt-1">0</p></div>
+      </div>
+      <section class="rounded-2xl bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 overflow-hidden">
+        <div class="p-4 border-b border-slate-200 dark:border-slate-700"><h3 class="font-extrabold">Регистрирани клиенти</h3></div>
+        <div class="overflow-x-auto"><table class="w-full text-left text-xs"><thead class="bg-slate-50 dark:bg-slate-950 text-slate-500"><tr><th class="p-3">Име</th><th class="p-3">Имейл</th><th class="p-3">Телефон</th><th class="p-3">Град</th></tr></thead><tbody id="adminCustomersTable" class="divide-y divide-slate-200 dark:divide-slate-700"></tbody></table></div>
+      </section>
+      <section class="rounded-2xl bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 overflow-hidden">
+        <div class="p-4 border-b border-slate-200 dark:border-slate-700 flex items-center justify-between"><h3 class="font-extrabold">Последни поръчки</h3><button onclick="refreshAdminDashboard()" class="text-xs font-bold text-indigo-500"><i class="fa-solid fa-rotate mr-1"></i>Обнови</button></div>
+        <div id="adminOrdersList" class="p-4 text-xs text-slate-500">Няма налични поръчки.</div>
+      </section>
+    </div>
+  </div>
+</div>
+
+<!-- AUTH MODAL -->
+<div id="authModal" class="fixed inset-0 bg-slate-950/85 backdrop-blur-sm z-50 hidden items-center justify-center p-4 overflow-y-auto" role="dialog" aria-modal="true" aria-labelledby="authModalHeading">
+  <div class="bg-white dark:bg-slate-900 w-full max-w-md rounded-3xl border border-slate-200 dark:border-slate-700 shadow-2xl relative my-8 overflow-hidden">
+    <div class="px-6 pt-6 pb-4 bg-gradient-to-br from-slate-900 via-slate-800 to-indigo-950 text-white border-b border-slate-800 relative">
+      <button onclick="closeModal('authModal')" aria-label="Затвори" class="absolute top-4 right-4 w-9 h-9 rounded-xl bg-slate-800/80 hover:bg-slate-700 text-slate-300 hover:text-white flex items-center justify-center transition">
+        <i class="fa-solid fa-xmark text-lg"></i>
+      </button>
+      <div class="flex items-center gap-3 mb-4">
+        <span class="w-10 h-10 rounded-xl bg-gradient-to-tr from-indigo-500 to-purple-500 flex items-center justify-center font-black text-lg shadow">SC</span>
+        <div>
+          <h2 id="authModalHeading" class="text-lg font-extrabold tracking-tight">ShoesCorner<span class="text-indigo-400">.bg</span> Профил</h2>
+          <p class="text-xs text-slate-300">Бързи поръчки, запазени данни и история</p>
+        </div>
+      </div>
+      <div class="grid grid-cols-2 gap-1.5 bg-slate-950/80 p-1 rounded-xl border border-slate-800">
+        <button type="button" id="authTabLogin" onclick="switchAuthTab('login')" class="py-2 rounded-lg text-xs font-bold bg-indigo-600 text-white shadow transition">
+          <i class="fa-solid fa-right-to-bracket mr-1.5"></i> Вход
+        </button>
+        <button type="button" id="authTabRegister" onclick="switchAuthTab('register')" class="py-2 rounded-lg text-xs font-bold text-slate-300 hover:text-white transition">
+          <i class="fa-solid fa-user-plus mr-1.5"></i> Регистрация
+        </button>
+      </div>
+    </div>
+
+    <div id="authLoginPanel" class="p-6 sm:p-7">
+      <div id="loginErrorBox" class="hidden mb-4 p-3 rounded-xl bg-rose-500/15 border border-rose-500/30 text-rose-500 dark:text-rose-400 text-xs font-semibold flex items-center gap-2">
+        <i class="fa-solid fa-circle-exclamation shrink-0"></i>
+        <span id="loginErrorText">Грешен имейл или парола.</span>
+      </div>
+
+      <form id="loginForm" onsubmit="handleLoginSubmit(event)" class="space-y-4">
+        <div>
+          <label class="text-xs font-semibold text-slate-600 dark:text-slate-300">Имейл адрес *</label>
+          <input id="loginEmail" type="email" required placeholder="ivan@shoescorner.bg" class="form-input text-sm">
+        </div>
+        <div>
+          <div class="flex items-center justify-between">
+            <label class="text-xs font-semibold text-slate-600 dark:text-slate-300">Парола *</label>
+            <button type="button" onclick="showToast('Инструкции за нова парола са изпратени на вашия имейл.')" class="text-[11px] font-semibold text-indigo-500 hover:text-indigo-400">Забравена парола?</button>
+          </div>
+          <div class="relative">
+            <input id="loginPassword" type="password" required placeholder="••••••••" class="form-input text-sm pr-10">
+            <button type="button" onclick="togglePasswordVisibility('loginPassword', this)" class="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 dark:hover:text-white text-xs" aria-label="Покажи парола">
+              <i class="fa-solid fa-eye"></i>
+            </button>
+          </div>
+        </div>
+        <div class="flex items-center justify-between pt-1">
+          <label class="flex items-center gap-2 text-xs text-slate-600 dark:text-slate-300 cursor-pointer">
+            <input id="loginRememberMe" type="checkbox" checked class="w-4 h-4 accent-indigo-500 rounded">
+            <span>Запомни ме</span>
+          </label>
+          <button type="button" onclick="fillDemoAccount()" class="text-xs font-bold text-indigo-500 hover:text-indigo-400 flex items-center gap-1">
+            <i class="fa-solid fa-wand-magic-sparkles"></i> Демо профил
+          </button>
+        </div>
+        <button type="submit" class="w-full py-3.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white font-bold shadow-lg transition flex items-center justify-center gap-2">
+          <i class="fa-solid fa-right-to-bracket"></i> Влез в профила
+        </button>
+      </form>
+      <p class="text-center text-xs text-slate-500 dark:text-slate-400 mt-5">
+        Нямате профил? <button type="button" onclick="switchAuthTab('register')" class="font-bold text-indigo-500 hover:text-indigo-400">Създайте акаунт безплатно</button>
+      </p>
+    </div>
+
+    <div id="authRegisterPanel" class="hidden p-6 sm:p-7 max-h-[75vh] overflow-y-auto">
+      <div id="registerErrorBox" class="hidden mb-4 p-3 rounded-xl bg-rose-500/15 border border-rose-500/30 text-rose-500 dark:text-rose-400 text-xs font-semibold flex items-center gap-2">
+        <i class="fa-solid fa-circle-exclamation shrink-0"></i>
+        <span id="registerErrorText">Моля, проверете въведените данни.</span>
+      </div>
+      <form id="registerForm" onsubmit="handleRegisterSubmit(event)" class="space-y-3.5">
+        <div>
+          <label class="text-xs font-semibold text-slate-600 dark:text-slate-300">Име и фамилия *</label>
+          <input id="regFullName" type="text" required placeholder="Георги Петров" class="form-input text-sm">
+        </div>
+        <div>
+          <label class="text-xs font-semibold text-slate-600 dark:text-slate-300">Имейл адрес *</label>
+          <input id="regEmail" type="email" required placeholder="georgi@example.bg" class="form-input text-sm">
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label class="text-xs font-semibold text-slate-600 dark:text-slate-300">Телефон *</label>
+            <input id="regPhone" type="tel" required placeholder="0888 123 456" class="form-input text-sm">
+          </div>
+          <div>
+            <label class="text-xs font-semibold text-slate-600 dark:text-slate-300">Град (по избор)</label>
+            <input id="regCity" type="text" placeholder="София / Варна" class="form-input text-sm">
+          </div>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label class="text-xs font-semibold text-slate-600 dark:text-slate-300">Парола * (мин. 6 символа)</label>
+            <div class="relative">
+              <input id="regPassword" type="password" required minlength="6" placeholder="••••••" class="form-input text-sm pr-9">
+              <button type="button" onclick="togglePasswordVisibility('regPassword', this)" class="absolute right-2.5 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 dark:hover:text-white text-xs" aria-label="Покажи парола">
+                <i class="fa-solid fa-eye"></i>
+              </button>
+            </div>
+          </div>
+          <div>
+            <label class="text-xs font-semibold text-slate-600 dark:text-slate-300">Потвърди парола *</label>
+            <div class="relative">
+              <input id="regConfirmPassword" type="password" required minlength="6" placeholder="••••••" class="form-input text-sm pr-9">
+              <button type="button" onclick="togglePasswordVisibility('regConfirmPassword', this)" class="absolute right-2.5 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 dark:hover:text-white text-xs" aria-label="Покажи парола">
+                <i class="fa-solid fa-eye"></i>
+              </button>
+            </div>
+          </div>
+        </div>
+        <label class="flex items-start gap-2.5 pt-1 text-xs text-slate-600 dark:text-slate-300 cursor-pointer">
+          <input id="regTerms" type="checkbox" required class="w-4 h-4 mt-0.5 accent-indigo-500 rounded shrink-0">
+          <span>Съгласен съм с <span class="text-indigo-500 font-semibold">Общите условия</span> и <span class="text-indigo-500 font-semibold">Политиката за поверителност</span> на ShoesCorner.bg.</span>
+        </label>
+        <button type="submit" class="w-full py-3.5 rounded-xl bg-gradient-to-r from-indigo-600 to-purple-600 hover:opacity-95 text-white font-bold shadow-lg transition flex items-center justify-center gap-2 mt-1">
+          <i class="fa-solid fa-user-check"></i> Създай акаунт
+        </button>
+      </form>
+      <p class="text-center text-xs text-slate-500 dark:text-slate-400 mt-4">
+        Вече имате профил? <button type="button" onclick="switchAuthTab('login')" class="font-bold text-indigo-500 hover:text-indigo-400">Влезте тук</button>
+      </p>
+    </div>
+  </div>
+</div>
+
+<!-- PROFILE MODAL -->
+<div id="profileModal" class="fixed inset-0 bg-slate-950/85 backdrop-blur-sm z-50 hidden items-center justify-center p-4 overflow-y-auto" role="dialog" aria-modal="true" aria-labelledby="profileModalTitle">
+  <div class="bg-white dark:bg-slate-900 w-full max-w-2xl rounded-3xl border border-slate-200 dark:border-slate-700 shadow-2xl relative my-8 overflow-hidden">
+    <div class="px-6 py-5 bg-gradient-to-r from-slate-900 via-slate-800 to-indigo-950 text-white border-b border-slate-800 flex items-center justify-between gap-3">
+      <div class="flex items-center gap-3 min-w-0">
+        <span id="profileModalInitials" class="w-12 h-12 rounded-2xl bg-gradient-to-tr from-indigo-500 to-purple-500 text-white font-black text-lg flex items-center justify-center shadow shrink-0">SC</span>
+        <div class="min-w-0">
+          <h3 id="profileModalTitle" class="text-lg sm:text-xl font-extrabold truncate">Моят профил</h3>
+          <p id="profileModalSubtitle" class="text-xs text-slate-300 truncate">Лични данни и история на поръчките</p>
+        </div>
+      </div>
+      <button onclick="closeModal('profileModal')" aria-label="Затвори" class="w-9 h-9 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 hover:text-white flex items-center justify-center shrink-0">
+        <i class="fa-solid fa-xmark text-lg"></i>
+      </button>
+    </div>
+    <div class="px-6 pt-4 border-b border-slate-200 dark:border-slate-800 flex items-center gap-2 bg-slate-50 dark:bg-slate-900/50">
+      <button id="profTabInfo" onclick="switchProfileSubTab('profile')" class="px-4 py-2.5 text-xs font-bold border-b-2 border-indigo-500 text-indigo-500 transition">
+        <i class="fa-solid fa-id-card mr-1.5"></i> Лични данни
+      </button>
+      <button id="profTabOrders" onclick="switchProfileSubTab('orders')" class="px-4 py-2.5 text-xs font-bold border-b-2 border-transparent text-slate-500 hover:text-slate-800 dark:hover:text-white transition">
+        <i class="fa-solid fa-box-open mr-1.5"></i> Моите поръчки (<span id="profileOrdersCountBadge">0</span>)
+      </button>
+    </div>
+    <div id="profileInfoPanel" class="p-6 sm:p-7 space-y-5 max-h-[70vh] overflow-y-auto">
+      <form id="profileUpdateForm" onsubmit="handleProfileUpdate(event)" class="space-y-4">
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div><label class="text-xs font-semibold text-slate-600 dark:text-slate-300">Име и фамилия *</label><input id="profFullName" type="text" required class="form-input text-sm"></div>
+          <div><label class="text-xs font-semibold text-slate-600 dark:text-slate-300">Имейл адрес</label><input id="profEmail" type="email" disabled class="form-input text-sm opacity-70 cursor-not-allowed"></div>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div><label class="text-xs font-semibold text-slate-600 dark:text-slate-300">Телефон *</label><input id="profPhone" type="tel" required class="form-input text-sm"></div>
+          <div><label class="text-xs font-semibold text-slate-600 dark:text-slate-300">Град за доставка</label><input id="profCity" type="text" placeholder="София / Варна / Пловдив" class="form-input text-sm"></div>
+        </div>
+        <div class="p-3.5 rounded-2xl bg-indigo-500/10 border border-indigo-500/25 text-xs text-slate-600 dark:text-slate-300 flex items-center gap-2.5">
+          <i class="fa-solid fa-circle-info text-indigo-400 text-base shrink-0"></i>
+          <span>Вашите данни се попълват автоматично при финализиране на поръчка в количката.</span>
+        </div>
+        <div class="flex flex-wrap items-center justify-between gap-3 pt-2">
+          <button type="button" onclick="logoutUser();closeModal('profileModal')" class="px-4 py-2.5 rounded-xl bg-rose-500/15 hover:bg-rose-500/25 text-rose-500 text-xs font-bold transition">
+            <i class="fa-solid fa-right-from-bracket mr-1.5"></i> Изход от профила
+          </button>
+          <button type="submit" class="px-6 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-bold shadow transition">
+            <i class="fa-solid fa-floppy-disk mr-1.5"></i> Запази промените
+          </button>
+        </div>
+      </form>
+    </div>
+    <div id="profileOrdersPanel" class="hidden p-6 sm:p-7 max-h-[70vh] overflow-y-auto space-y-3">
+      <div id="profileOrdersList" class="space-y-3"></div>
+    </div>
+  </div>
+</div>
+
+<!-- Search modal -->
+<div id="searchModal" class="fixed inset-0 bg-slate-950/80 backdrop-blur-sm z-50 hidden items-start justify-center pt-20 p-4">
+  <div class="bg-white dark:bg-slate-900 w-full max-w-2xl rounded-2xl p-6 border border-slate-200 dark:border-slate-700 shadow-2xl relative">
+    <button onclick="closeModal('searchModal')" class="absolute top-4 right-4 p-2 text-slate-400 hover:text-slate-700 dark:hover:text-white"><i class="fa-solid fa-xmark text-xl"></i></button>
+    <input id="searchInput" oninput="handleSearch(this.value)" type="text" placeholder="Търсете модел или марка (напр. Yeezy, New Balance, Sergio Rossi, Момчета, Момичета)..." class="form-input text-lg mb-5">
+    <div id="searchResults" class="max-h-80 overflow-y-auto space-y-3"><p class="text-slate-400 text-center py-6">Въведете име на модел или марка за търсене...</p></div>
+  </div>
+</div>
+
+<!-- Settings modal -->
+<div id="settingsModal" class="fixed inset-0 bg-slate-950/80 backdrop-blur-sm z-50 hidden items-center justify-center p-4">
+  <div class="bg-white dark:bg-slate-900 w-full max-w-md rounded-2xl p-6 sm:p-8 border border-slate-200 dark:border-slate-700 shadow-2xl relative">
+    <button onclick="closeModal('settingsModal')" class="absolute top-4 right-4 p-2 text-slate-400 hover:text-slate-700 dark:hover:text-white"><i class="fa-solid fa-xmark text-xl"></i></button>
+    <h2 class="text-xl font-bold mb-6">Настройки на сайта</h2>
+    <div class="space-y-5">
+      <label class="flex items-center justify-between p-3 rounded-xl bg-slate-100 dark:bg-slate-800"><span><i class="fa-solid fa-moon text-indigo-400 mr-2"></i>Тъмна тема</span><input id="themeToggle" type="checkbox" checked onchange="toggleDarkMode()" class="w-5 h-5 accent-indigo-500"></label>
+      <label class="flex items-center justify-between p-3 rounded-xl bg-slate-100 dark:bg-slate-800"><span><i class="fa-solid fa-coins text-amber-500 mr-2"></i>Валута</span><select id="currencySelect" onchange="changeCurrency(this.value)" class="bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 rounded-lg px-3 py-1.5"><option value="BGN">лв. (BGN)</option><option value="EUR">€ (EUR)</option></select></label>
+      <label class="flex items-center justify-between p-3 rounded-xl bg-slate-100 dark:bg-slate-800"><span><i class="fa-solid fa-bell text-emerald-500 mr-2"></i>Известия за оферти</span><input type="checkbox" checked class="w-5 h-5 accent-emerald-500"></label>
+    </div>
+  </div>
+</div>
+
+<!-- PRODUCT DETAILS MODAL -->
+<div id="productDetailsModal" class="fixed inset-0 bg-slate-950/85 backdrop-blur-sm z-[70] hidden items-center justify-center p-4 overflow-y-auto" role="dialog" aria-modal="true" aria-labelledby="detailsProductName" onclick="if(event.target===this)closeProductDetails()">
+  <div class="bg-white dark:bg-slate-900 w-full max-w-4xl rounded-3xl border border-slate-200 dark:border-slate-700 shadow-2xl relative my-8 overflow-hidden">
+    <div class="flex items-center justify-between gap-4 px-5 sm:px-7 py-4 border-b border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/80">
+      <div><p class="text-[11px] uppercase tracking-widest font-bold text-indigo-500">ShoesCorner.bg • Информация за продукта</p><h3 class="font-extrabold text-lg">Детайли за обувката</h3></div>
+      <button type="button" onclick="closeProductDetails()" class="w-10 h-10 rounded-xl hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-500 dark:text-slate-300" aria-label="Затвори"><i class="fa-solid fa-xmark text-xl"></i></button>
+    </div>
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-0">
+      <div class="relative group bg-gradient-to-br from-white via-slate-100 to-slate-200 dark:from-slate-800 dark:via-slate-850 dark:to-slate-900 min-h-[340px] md:min-h-[540px] flex items-center justify-center p-5 sm:p-8 overflow-hidden">
+        <div class="absolute inset-5 rounded-3xl border border-white/70 dark:border-white/10 shadow-inner pointer-events-none"></div>
+        <img id="detailsProductImage" src="" alt="" onclick="openProductImageZoom()" title="Натиснете за увеличение" class="relative z-[1] w-full h-[320px] sm:h-[420px] md:h-[500px] object-contain rounded-2xl cursor-zoom-in transition-transform duration-300 group-hover:scale-[1.03] drop-shadow-[0_22px_24px_rgba(15,23,42,0.22)]">
+        <span class="absolute bottom-5 right-5 z-[2] rounded-full bg-slate-950/75 text-white text-xs font-semibold px-3 py-2 opacity-90"><i class="fa-solid fa-magnifying-glass-plus mr-1.5"></i>Увеличи снимката</span>
+      </div>
+      <div class="p-6 sm:p-8 flex flex-col">
+        <p id="detailsProductBrand" class="text-xs uppercase tracking-widest font-bold text-indigo-500"></p>
+        <h2 id="detailsProductName" class="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white mt-2"></h2>
+        <div class="flex flex-wrap gap-2 mt-4"><span id="detailsProductTag" class="px-3 py-1 rounded-full bg-indigo-500/10 text-indigo-500 text-xs font-bold"></span><span id="detailsProductAudience" class="px-3 py-1 rounded-full bg-slate-500/10 text-slate-500 text-xs font-bold"></span></div>
+        <p class="text-sm font-bold text-slate-500 dark:text-slate-400 mt-7 mb-2">Описание</p>
+        <p id="detailsProductDescription" class="text-sm leading-7 text-slate-600 dark:text-slate-300"></p>
+        <div class="mt-auto pt-7">
+          <div class="flex items-center justify-between gap-3 mb-4"><span class="text-sm font-semibold text-slate-500 dark:text-slate-400">Цена</span><strong id="detailsProductPrice" class="text-3xl font-black text-indigo-600 dark:text-indigo-400"></strong></div>
+          <div class="mb-2 flex items-center justify-between gap-3">
+            <label for="detailsProductSize" class="block text-sm font-extrabold text-slate-800 dark:text-slate-100">Изберете размер (EU)</label>
+            <span class="text-[11px] font-semibold text-slate-400">EU номерация</span>
+          </div>
+          <div id="detailsProductSizeOptions" class="grid grid-cols-4 sm:grid-cols-6 gap-2 mb-3" role="group" aria-label="Избор на номер"></div>
+          <div class="flex items-center justify-between rounded-xl bg-indigo-50 dark:bg-indigo-500/10 border border-indigo-100 dark:border-indigo-500/20 px-3 py-2.5 mb-4">
+            <span class="text-xs font-semibold text-slate-500 dark:text-slate-400">Избран номер</span>
+            <strong id="detailsSelectedSizeLabel" class="text-lg font-black text-indigo-600 dark:text-indigo-400">№ 42</strong>
+          </div>
+          <select id="detailsProductSize" class="sr-only" tabindex="-1" aria-hidden="true"></select>
+          <button type="button" onclick="buyProductFromDetails()" class="w-full py-3.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white font-extrabold shadow-lg transition flex items-center justify-center gap-2"><i class="fa-solid fa-cart-plus"></i> Купи / Добави в количката</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- FULL SCREEN PRODUCT IMAGE VIEW -->
+<div id="productImageZoom" class="fixed inset-0 z-[100] hidden items-center justify-center bg-slate-950/95 backdrop-blur-md p-3 sm:p-6" role="dialog" aria-modal="true" aria-label="Увеличена снимка на продукта" onclick="if(event.target===this)closeProductImageZoom()">
+  <button type="button" onclick="closeProductImageZoom()" aria-label="Затвори увеличената снимка" class="absolute top-4 right-4 sm:top-6 sm:right-6 z-[2] w-12 h-12 rounded-full bg-white/10 hover:bg-white/20 text-white text-2xl transition"><i class="fa-solid fa-xmark"></i></button>
+  <img id="productImageZoomed" src="" alt="" class="max-w-[96vw] max-h-[92vh] w-auto h-auto object-contain rounded-xl drop-shadow-2xl">
+  <p class="absolute bottom-4 left-0 right-0 text-center text-white/65 text-xs">Натиснете извън снимката или Esc, за да затворите</p>
+</div>
+
+<!-- Cart drawer -->
+<div id="cartDrawer" class="fixed inset-0 bg-slate-950/80 backdrop-blur-sm z-50 hidden justify-end">
+  <div class="bg-white dark:bg-slate-900 w-full max-w-md h-full flex flex-col shadow-2xl border-l border-slate-200 dark:border-slate-700">
+    <div class="p-6 border-b border-slate-200 dark:border-slate-700 flex items-center justify-between"><h3 class="text-xl font-bold"><i class="fa-solid fa-cart-shopping text-indigo-400 mr-2"></i>Количка</h3><button onclick="toggleCartDrawer()" class="p-2 text-slate-400 hover:text-slate-700 dark:hover:text-white"><i class="fa-solid fa-xmark text-xl"></i></button></div>
+    <div id="cartItems" class="flex-grow overflow-y-auto p-6 space-y-4"></div>
+    <div class="p-6 border-t border-slate-200 dark:border-slate-700 bg-slate-100 dark:bg-slate-800/50 space-y-4">
+      <div class="flex justify-between items-center text-lg font-bold"><span>Обща сума:</span><span id="cartTotal" class="text-indigo-500 dark:text-indigo-400 text-xl">0.00 лв.</span></div>
+      <button onclick="openCheckoutModal()" class="w-full py-3.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white font-bold transition shadow-lg flex items-center justify-center gap-2"><i class="fa-solid fa-lock"></i> Завърши поръчката</button>
+    </div>
+  </div>
+</div>
+
+<!-- CHECKOUT MODAL -->
+<div id="checkoutModal" class="fixed inset-0 bg-slate-950/85 backdrop-blur-sm z-50 hidden items-center justify-center p-4 overflow-y-auto">
+  <div class="bg-white dark:bg-slate-900 w-full max-w-3xl rounded-3xl border border-slate-200 dark:border-slate-700 shadow-2xl relative my-8 overflow-hidden">
+    <div class="px-6 py-5 bg-slate-100 dark:bg-slate-800/80 border-b border-slate-200 dark:border-slate-700 flex items-center justify-between">
+      <h3 class="text-xl font-extrabold flex items-center gap-2"><i class="fa-solid fa-bag-shopping text-indigo-500"></i> Финализиране на поръчка</h3>
+      <button onclick="closeModal('checkoutModal')" class="p-2 text-slate-400 hover:text-slate-700 dark:hover:text-white"><i class="fa-solid fa-xmark text-xl"></i></button>
+    </div>
+    <div id="checkoutFormStep" class="p-6 sm:p-8 grid grid-cols-1 lg:grid-cols-12 gap-6 max-h-[82vh] overflow-y-auto">
+      <form id="checkoutForm" onsubmit="submitOrder(event)" class="lg:col-span-7 space-y-4">
+        <div class="flex items-center justify-between gap-2">
+          <h4 class="font-bold text-sm uppercase tracking-wider text-indigo-400">Данни за доставка</h4>
+          <span id="checkoutAccountBadge" class="hidden text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-emerald-500/15 text-emerald-400 border border-emerald-500/30"><i class="fa-solid fa-user-check mr-1"></i>Попълнено от профила</span>
+          <button type="button" id="checkoutLoginPrompt" onclick="closeModal('checkoutModal');openAuthModal('login')" class="text-[11px] font-bold text-indigo-500 hover:text-indigo-400"><i class="fa-solid fa-right-to-bracket mr-1"></i>Вход за бързо попълване</button>
+        </div>
+        <div><label class="text-xs font-semibold text-slate-600 dark:text-slate-300">Име и фамилия *</label><input id="chkFullName" type="text" required placeholder="Георги Петров" class="form-input text-sm"></div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div><label class="text-xs font-semibold text-slate-600 dark:text-slate-300">Телефон *</label><input id="chkPhone" type="tel" required placeholder="0888 123 456" class="form-input text-sm"></div>
+          <div><label class="text-xs font-semibold text-slate-600 dark:text-slate-300">Имейл *</label><input id="chkEmail" type="email" required placeholder="georgi@example.bg" class="form-input text-sm"></div>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div><label class="text-xs font-semibold text-slate-600 dark:text-slate-300">Град *</label><input id="chkCity" type="text" required placeholder="София / Варна / Пловдив" class="form-input text-sm"></div>
+          <div><label class="text-xs font-semibold text-slate-600 dark:text-slate-300">Куриер *</label><select id="chkCourier" class="form-input text-sm"><option value="Еконт (до офис / адрес)">Еконт Експрес</option><option value="Спиди (до офис / адрес)">Спиди</option></select></div>
+        </div>
+        <div><label class="text-xs font-semibold text-slate-600 dark:text-slate-300">Адрес или офис на куриер *</label><input id="chkAddress" type="text" required placeholder="Офис Еконт Център или ул. Витоша 45" class="form-input text-sm"></div>
+        <div class="pt-2">
+          <h4 class="font-bold text-sm uppercase tracking-wider text-indigo-400 mb-2">Начин на плащане</h4>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <label class="flex items-center gap-3 p-3 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/80 cursor-pointer"><input type="radio" name="paymentMethod" value="Наложен платеж (при доставка)" checked class="accent-indigo-500 w-4 h-4"><div class="text-xs"><span class="font-bold block text-slate-900 dark:text-white">Наложен платеж</span><span class="text-slate-500">Плащане при преглед и тест</span></div></label>
+            <label class="flex items-center gap-3 p-3 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/80 cursor-pointer"><input type="radio" name="paymentMethod" value="Банкова карта онлайн" class="accent-indigo-500 w-4 h-4"><div class="text-xs"><span class="font-bold block text-slate-900 dark:text-white">Банкова карта</span><span class="text-slate-500">Visa / Mastercard</span></div></label>
+          </div>
+        </div>
+        <button type="submit" class="w-full py-3.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white font-bold shadow-lg transition mt-2">Потвърди поръчката</button>
+      </form>
+      <div class="lg:col-span-5 bg-slate-100 dark:bg-slate-800/70 rounded-2xl p-5 border border-slate-200 dark:border-slate-700 flex flex-col justify-between space-y-4">
+        <div><h4 class="font-bold text-sm uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-3">Вашата поръчка</h4><div id="checkoutSummaryItems" class="space-y-3 max-h-56 overflow-y-auto pr-1"></div></div>
+        <div class="border-t border-slate-200 dark:border-slate-700 pt-4 space-y-2 text-sm">
+          <div class="flex justify-between text-slate-500 dark:text-slate-400"><span>Междинна сума:</span><span id="chkSubtotal" class="font-semibold text-slate-800 dark:text-slate-200">0.00 лв.</span></div>
+          <div class="flex justify-between text-slate-500 dark:text-slate-400"><span>Доставка (Безплатна над 150 лв.):</span><span id="chkShipping" class="font-semibold text-emerald-500">Безплатна</span></div>
+          <div class="flex justify-between text-lg font-black pt-2 border-t border-slate-200 dark:border-slate-700"><span>Общо за плащане:</span><span id="chkGrandTotal" class="text-indigo-500 dark:text-indigo-400">0.00 лв.</span></div>
+        </div>
+      </div>
+    </div>
+    <div id="checkoutSuccessStep" class="hidden p-8 sm:p-10 text-center space-y-5">
+      <div class="w-20 h-20 rounded-3xl bg-emerald-500/20 text-emerald-400 flex items-center justify-center text-4xl mx-auto shadow-inner"><i class="fa-solid fa-circle-check"></i></div>
+      <div class="space-y-2">
+        <span class="inline-block px-3 py-1 rounded-full bg-emerald-500/15 text-emerald-400 text-xs font-bold">Успешна поръчка</span>
+        <h3 class="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white">Благодарим за вашата поръчка!</h3>
+        <p class="text-sm text-slate-600 dark:text-slate-300 max-w-md mx-auto">Пратката ви се подготвя и ще бъде изпратена с опция за преглед и тест преди плащане.</p>
+      </div>
+      <div class="max-w-md mx-auto p-4 rounded-2xl bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 space-y-1">
+        <span class="text-xs text-slate-500 block">Номер на вашата поръчка</span>
+        <span id="confirmedOrderNumber" class="text-2xl font-black text-indigo-500 tracking-wider">SC-2026-0000</span>
+        <p id="confirmedOrderDetails" class="text-xs text-slate-500 dark:text-slate-400 pt-1"></p>
+      </div>
+      <div class="flex flex-wrap justify-center gap-3 pt-2">
+        <button onclick="closeModal('checkoutModal')" class="px-6 py-3 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white font-bold text-sm transition">Продължи пазаруването</button>
+        <button onclick="closeModal('checkoutModal');goToReturnsWithLastOrder()" class="px-5 py-3 rounded-xl bg-slate-200 dark:bg-slate-800 hover:bg-slate-300 dark:hover:bg-slate-700 text-slate-800 dark:text-slate-200 font-semibold text-sm transition"><i class="fa-solid fa-rotate-left mr-1.5"></i> Форма за връщане</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Toast Notification -->
+<div id="toast" class="fixed bottom-6 right-6 bg-slate-900 text-white border border-slate-700 px-5 py-3.5 rounded-xl shadow-2xl hidden items-center gap-3 z-[60]"><i class="fa-solid fa-circle-check text-brand-neon text-lg"></i><span id="toastMsg" class="text-sm font-medium"></span></div>
+
+<!-- Footer -->
+<footer class="bg-slate-900 text-slate-400 border-t border-slate-800 mt-16 py-10">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row justify-between items-center gap-4 text-sm">
+    <div><span class="text-slate-200 font-semibold">ShoesCorner.bg</span> © 2026. Всички права запазени. (20 Световни Марки &amp; Детска Секция)</div>
+    <div class="flex flex-wrap justify-center gap-5 text-xs">
+      <a href="#" onclick="currentUser ? openProfileModal() : openAuthModal('login');return false" class="hover:text-indigo-400 transition font-semibold text-slate-300">Вход / Профил</a>
+      <a href="#kidsSection" onclick="filterKidsGender('boys')" class="hover:text-sky-400 transition">Момчета</a>
+      <a href="#kidsSection" onclick="filterKidsGender('girls')" class="hover:text-pink-400 transition">Момичета</a>
+      <a href="#seasonalSection" onclick="filterSeasonalGender('both')" class="hover:text-amber-400 transition">Ботуши, Джапанки &amp; Чехли</a>
+      <a href="#aboutSections" onclick="openAboutTab('store-history');return false" class="hover:text-indigo-400 transition">История на магазина</a>
+      <a href="#aboutSections" onclick="openAboutTab('shoes-history');return false" class="hover:text-brand-gold transition">История на обувките</a>
+      <a href="#aboutSections" onclick="openAboutTab('employers');return false" class="hover:text-brand-cyan transition">Нашите работодатели</a>
+      <a href="#returnsSection" class="hover:text-emerald-400 transition font-semibold text-slate-300">Връщане и замяна</a>
+      <a href="#" onclick="openModal('settingsModal');return false" class="hover:text-indigo-400 transition">Настройки</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+const brandMeta = {
+  "Nike": { group: "sport", badge: "bg-slate-900/90 text-white" },
+  "Adidas": { group: "sport", badge: "bg-slate-900/90 text-white" },
+  "Adidas Yeezy": { group: "sport", badge: "bg-amber-500/95 text-slate-950" },
+  "Adidas Kampung": { group: "casual", badge: "bg-emerald-500/95 text-slate-950" },
+  "New Balance": { group: "sport", badge: "bg-slate-900/90 text-white" },
+  "Puma": { group: "sport", badge: "bg-slate-900/90 text-white" },
+  "Skechers": { group: "casual", badge: "bg-slate-900/90 text-white" },
+  "Jordan": { group: "sport", badge: "bg-amber-500/95 text-slate-950" },
+  "Holo": { group: "casual", badge: "bg-brand-cyan/90 text-slate-950" },
+  "Geox": { group: "casual", badge: "bg-slate-900/90 text-white" },
+  "Baldinini": { group: "luxury", badge: "bg-amber-400/95 text-slate-950" },
+  "K-Swiss": { group: "sport", badge: "bg-slate-900/90 text-white" },
+  "KangaRoos": { group: "sport", badge: "bg-slate-900/90 text-white" },
+  "Gravati": { group: "luxury", badge: "bg-amber-400/95 text-slate-950" },
+  "H&M": { group: "casual", badge: "bg-rose-500/95 text-white" },
+  "Northwave": { group: "sport", badge: "bg-sky-400/95 text-slate-950" },
+  "Sanders & Sanders Ltd.": { group: "luxury", badge: "bg-amber-400/95 text-slate-950" },
+  "Bucketfeet": { group: "casual", badge: "bg-purple-500/95 text-white" },
+  "Sergio Rossi": { group: "luxury", badge: "bg-amber-400/95 text-slate-950" },
+  "Stefano Bemer": { group: "luxury", badge: "bg-amber-400/95 text-slate-950" }
+};
+
+const brands = Object.keys(brandMeta);
+
+const brandImages = [
+  "https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=600&q=80",
+  "https://images.unsplash.com/photo-1595950653106-6c9ebd614d3a?auto=format&fit=crop&w=600&q=80",
+  "https://images.unsplash.com/photo-1552346154-21d32810aba3?auto=format&fit=crop&w=600&q=80",
+  "https://images.unsplash.com/photo-1549298916-b41d501d3772?auto=format&fit=crop&w=600&q=80",
+  "https://images.unsplash.com/photo-1600185365483-26d7a4cc7519?auto=format&fit=crop&w=600&q=80",
+  "https://images.unsplash.com/photo-1525966222134-fcfa99b8ae77?auto=format&fit=crop&w=600&q=80",
+  "https://images.unsplash.com/photo-1539185441755-769473a23570?auto=format&fit=crop&w=600&q=80",
+  "https://images.unsplash.com/photo-1512374382149-233c42b6a83b?auto=format&fit=crop&w=600&q=80",
+  "https://images.unsplash.com/photo-1584735935682-2f2b69dff9d2?auto=format&fit=crop&w=600&q=80",
+  "https://images.unsplash.com/photo-1560769629-975ec94e6a86?auto=format&fit=crop&w=600&q=80",
+  "https://images.unsplash.com/photo-1614252235316-8c857d38b5f4?auto=format&fit=crop&w=600&q=80",
+  "https://images.unsplash.com/photo-1533867617858-e7b97e060509?auto=format&fit=crop&w=600&q=80"
+];
+
+const modelSuffixes = [
+  "Air Runner", "Classic OG", "Street Low", "Pro Court", "Elite Leather", "Retro Edition",
+  "Cloud Stride", "Urban Flex", "Heritage", "Vortex Mid", "Nova Slip-On", "Signature"
+];
+const tagsList = ["Бестселър", "Класика", "Премиум", "Стрийт", "Икона", "Лимитиран", "Комфорт", "Ретро", "Ново", "Топ избор", "Спорт", "Елегантни"];
+
+const products = [];
+let nextId = 101;
+brands.forEach((brand, bIdx) => {
+  const basePrice = brandMeta[brand].group === "luxury" ? 420 + (bIdx % 5) * 90 : brandMeta[brand].group === "casual" ? 89.9 + (bIdx % 4) * 35 : 179.9 + (bIdx % 5) * 45;
+  for (let i = 0; i < 12; i++) {
+    products.push({
+      id: nextId++,
+      name: `${brand} ${modelSuffixes[i]} ${2026 - (i % 3)}`,
+      brand,
+      audience: i < 6 ? "men" : "women",
+      priceBGN: Number((basePrice + i * 14.5).toFixed(2)),
+      image: brandImages[(bIdx + i) % brandImages.length],
+      tag: tagsList[(bIdx + i) % tagsList.length]
+    });
+  }
+});
+
+// Kids Catalog (12 Boys + 12 Girls)
+const boysProducts = Array.from({ length: 12 }, (_, i) => ({
+  id: 1001 + i,
+  name: `${brands[i % brands.length]} Junior Boys ${modelSuffixes[i]}`,
+  brand: brands[i % brands.length],
+  gender: "boys",
+  priceBGN: Number((79.9 + i * 9.5).toFixed(2)),
+  image: brandImages[i % brandImages.length],
+  tag: "Момчета • Спорт"
+}));
+
+const girlsProducts = Array.from({ length: 12 }, (_, i) => ({
+  id: 2001 + i,
+  name: `${brands[(i + 2) % brands.length]} Junior Girls ${modelSuffixes[(i + 3) % modelSuffixes.length]}`,
+  brand: brands[(i + 2) % brands.length],
+  gender: "girls",
+  priceBGN: Number((74.9 + i * 10).toFixed(2)),
+  image: brandImages[(i + 4) % brandImages.length],
+  tag: "Момичета • Стил"
+}));
+
+// Seasonal & Home Footwear (12 Men + 12 Women: 4 winter boots, 4 flip flops, 4 slippers each)
+const seasonalTypesMeta = [
+  { type: "winter-boots", label: "Зимни ботуши", base: 219.9 },
+  { type: "flip-flops", label: "Джапанки", base: 44.9 },
+  { type: "slippers", label: "Чехли", base: 79.9 }
+];
+
+const seasonalMenProducts = [];
+const seasonalWomenProducts = [];
+seasonalTypesMeta.forEach((st, stIdx) => {
+  for (let i = 0; i < 4; i++) {
+    seasonalMenProducts.push({
+      id: 3001 + stIdx * 4 + i,
+      name: `${brands[(stIdx * 3 + i) % brands.length]} Men ${st.label} #${i + 1}`,
+      brand: brands[(stIdx * 3 + i) % brands.length],
+      audience: "men",
+      seasonalType: st.type,
+      priceBGN: Number((st.base + i * 25).toFixed(2)),
+      image: brandImages[(stIdx * 4 + i) % brandImages.length],
+      tag: `${st.label} • Мъже`
+    });
+    seasonalWomenProducts.push({
+      id: 4001 + stIdx * 4 + i,
+      name: `${brands[(stIdx * 3 + i + 5) % brands.length]} Women ${st.label} #${i + 1}`,
+      brand: brands[(stIdx * 3 + i + 5) % brands.length],
+      audience: "women",
+      seasonalType: st.type,
+      priceBGN: Number((st.base + i * 22).toFixed(2)),
+      image: brandImages[(stIdx * 4 + i + 2) % brandImages.length],
+      tag: `${st.label} • Жени`
+    });
+  }
+});
+
+// Spring, Summer & Fall Collections (24 Women + 24 Men per season)
+function buildSeasonList(startId, seasonKey, seasonLabel, audience, audienceLabel, imgOffset) {
+  return Array.from({ length: 24 }, (_, i) => ({
+    id: startId + i,
+    name: `${brands[i % brands.length]} ${seasonLabel} ${audienceLabel} ${modelSuffixes[i % modelSuffixes.length]}`,
+    brand: brands[i % brands.length],
+    audience,
+    seasonalType: seasonKey,
+    priceBGN: Number((89.9 + (i % 6) * 20).toFixed(2)),
+    image: brandImages[(i + imgOffset) % brandImages.length],
+    tag: `${seasonLabel} обувки • ${audienceLabel}`
+  }));
+}
+
+const springWomenProducts = buildSeasonList(5001, "spring", "Пролетни", "women", "Жени", 1);
+const summerWomenProducts = buildSeasonList(5025, "summer", "Летни", "women", "Жени", 3);
+const fallWomenProducts = buildSeasonList(5049, "fall", "Есенни", "women", "Жени", 5);
+const springMenProducts = buildSeasonList(6001, "spring", "Пролетни", "men", "Мъже", 2);
+const summerMenProducts = buildSeasonList(6101, "summer", "Летни", "men", "Мъже", 4);
+const fallMenProducts = buildSeasonList(6201, "fall", "Есенни", "men", "Мъже", 6);
+
+const allCatalogProducts = [
+  ...products,
+  ...boysProducts,
+  ...girlsProducts,
+  ...seasonalMenProducts,
+  ...seasonalWomenProducts,
+  ...springWomenProducts,
+  ...summerWomenProducts,
+  ...fallWomenProducts,
+  ...springMenProducts,
+  ...summerMenProducts,
+  ...fallMenProducts
+];
+
+let currentPage = 1;
+const pageSize = 24;
+let activeDetailsProductId = null;
+let currentFilter = 'all';
+let currentAudienceFilter = 'all';
+let currentStyleGroup = 'all';
+let currentKidsGender = 'both';
+let currentSeasonalGender = 'both';
+let currentSeasonalType = 'all';
+let currency = 'BGN';
+const rate = 0.5113;
+
+let cart = [];
+let ordersHistory = [];
+let returnRequests = [];
+
+// =========================================================
+// CLICKABLE ||| SEASONS MENU (SPRING, SUMMER, FALL)
+// =========================================================
+const extraSeasonBlockIds = [
+  'springWomenBlock',
+  'summerWomenBlock',
+  'fallWomenBlock',
+  'springMenBlock',
+  'summerMenBlock',
+  'fallMenBlock'
+];
+
+function toggleSeasonsMenu() {
+  const panel = document.getElementById('seasonsMenuPanel');
+  const btn = document.getElementById('seasonsMenuBtn');
+  const chevron = document.getElementById('seasonsMenuChevron');
+  if (!panel || !btn) return;
+  const isOpening = panel.classList.contains('hidden');
+  panel.classList.toggle('hidden', !isOpening);
+  btn.setAttribute('aria-expanded', String(isOpening));
+  if (chevron) chevron.classList.toggle('rotate-180', isOpening);
+}
+
+function selectSeasonBlock(targetId) {
+  const hideBtn = document.getElementById('hideSeasonsBtn');
+  extraSeasonBlockIds.forEach(id => {
+    const el = document.getElementById(id);
+    if (!el) return;
+    if (targetId === 'all') {
+      el.classList.remove('hidden');
+    } else if (targetId === 'none') {
+      el.classList.add('hidden');
+    } else {
+      el.classList.toggle('hidden', id !== targetId);
+    }
+  });
+
+  if (hideBtn) hideBtn.classList.toggle('hidden', targetId === 'none');
+
+  const panel = document.getElementById('seasonsMenuPanel');
+  const btn = document.getElementById('seasonsMenuBtn');
+  const chevron = document.getElementById('seasonsMenuChevron');
+  if (panel) panel.classList.add('hidden');
+  if (btn) btn.setAttribute('aria-expanded', 'false');
+  if (chevron) chevron.classList.remove('rotate-180');
+
+  if (targetId !== 'none' && targetId !== 'all') {
+    document.getElementById(targetId)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+}
+
+// =========================================================
+// AUTHENTICATION & USER ACCOUNT STATE (localStorage)
+// =========================================================
+const USERS_STORAGE_KEY = 'shoesCornerUsers';
+const CURRENT_USER_STORAGE_KEY = 'shoesCornerCurrentUser';
+const ORDERS_STORAGE_KEY = 'shoesCornerOrders';
+
+let registeredUsers = [];
+let currentUser = null;
+
+function loadAuthFromStorage() {
+  try {
+    const savedUsers = JSON.parse(localStorage.getItem(USERS_STORAGE_KEY) || '[]');
+    if (Array.isArray(savedUsers)) registeredUsers = savedUsers;
+
+    if (!registeredUsers.some(u => u.email.toLowerCase() === 'demo@shoescorner.bg')) {
+      registeredUsers.push({
+        fullName: 'Георги Петров',
+        email: 'demo@shoescorner.bg',
+        phone: '0888 123 456',
+        city: 'София',
+        password: 'demo123'
+      });
+      localStorage.setItem(USERS_STORAGE_KEY, JSON.stringify(registeredUsers));
+    }
+
+    const savedCurrent = JSON.parse(localStorage.getItem(CURRENT_USER_STORAGE_KEY) || 'null');
+    if (savedCurrent && savedCurrent.email) {
+      const freshRecord = registeredUsers.find(u => u.email.toLowerCase() === savedCurrent.email.toLowerCase());
+      currentUser = freshRecord || savedCurrent;
+    }
+
+    const savedOrders = JSON.parse(localStorage.getItem(ORDERS_STORAGE_KEY) || '[]');
+    if (Array.isArray(savedOrders)) ordersHistory = savedOrders;
+  } catch (e) {
+    console.warn('Storage error:', e);
+  }
+}
+
+function saveUsersToStorage() {
+  try { localStorage.setItem(USERS_STORAGE_KEY, JSON.stringify(registeredUsers)); } catch (e) {}
+}
+
+function saveCurrentUserToStorage(remember = true) {
+  try {
+    if (currentUser && remember) localStorage.setItem(CURRENT_USER_STORAGE_KEY, JSON.stringify(currentUser));
+    else if (!currentUser) localStorage.removeItem(CURRENT_USER_STORAGE_KEY);
+  } catch (e) {}
+}
+
+function saveOrdersToStorage() {
+  try { localStorage.setItem(ORDERS_STORAGE_KEY, JSON.stringify(ordersHistory)); } catch (e) {}
+}
+
+function getUserInitials(name) {
+  if (!name) return 'SC';
+  const parts = name.trim().split(/\s+/);
+  return parts.length === 1 ? parts[0].slice(0, 2).toUpperCase() : (parts[0][0] + parts[parts.length - 1][0]).toUpperCase();
+}
+
+function updateAuthUI() {
+  const loginBtn = document.getElementById('headerLoginBtn');
+  const userMenuWrap = document.getElementById('headerUserMenuWrap');
+  const mobileLoggedOut = document.getElementById('mobileAccountLoggedOut');
+  const mobileLoggedIn = document.getElementById('mobileAccountLoggedIn');
+
+  if (currentUser) {
+    const initials = getUserInitials(currentUser.fullName);
+    const firstName = (currentUser.fullName || 'Потребител').trim().split(/\s+/)[0];
+    if (loginBtn) loginBtn.classList.add('hidden');
+    if (userMenuWrap) userMenuWrap.classList.remove('hidden');
+    document.getElementById('headerUserInitials').textContent = initials;
+    document.getElementById('headerUserGreeting').textContent = `Здравей, ${firstName}`;
+    document.getElementById('dropdownUserName').textContent = currentUser.fullName;
+    document.getElementById('dropdownUserEmail').textContent = currentUser.email;
+    if (mobileLoggedOut) mobileLoggedOut.classList.add('hidden');
+    if (mobileLoggedIn) mobileLoggedIn.classList.remove('hidden');
+    document.getElementById('mobileUserInitials').textContent = initials;
+    document.getElementById('mobileUserName').textContent = currentUser.fullName;
+    document.getElementById('mobileUserEmail').textContent = currentUser.email;
+  } else {
+    if (loginBtn) loginBtn.classList.remove('hidden');
+    if (userMenuWrap) userMenuWrap.classList.add('hidden');
+    if (mobileLoggedOut) mobileLoggedOut.classList.remove('hidden');
+    if (mobileLoggedIn) mobileLoggedIn.classList.add('hidden');
+  }
+  renderRecentOrdersForReturns();
+}
+
+function toggleAccountDropdown() {
+  document.getElementById('accountDropdown')?.classList.toggle('hidden');
+}
+
+document.addEventListener('click', (e) => {
+  const wrap = document.getElementById('headerAccountWrap');
+  const dd = document.getElementById('accountDropdown');
+  if (wrap && dd && !wrap.contains(e.target)) dd.classList.add('hidden');
+});
+
+function openAuthModal(tab = 'login') { switchAuthTab(tab); openModal('authModal'); }
+
+function switchAuthTab(tab) {
+  const loginPanel = document.getElementById('authLoginPanel');
+  const regPanel = document.getElementById('authRegisterPanel');
+  const tabLogin = document.getElementById('authTabLogin');
+  const tabReg = document.getElementById('authTabRegister');
+  document.getElementById('loginErrorBox')?.classList.add('hidden');
+  document.getElementById('registerErrorBox')?.classList.add('hidden');
+
+  if (tab === 'login') {
+    loginPanel.classList.remove('hidden'); regPanel.classList.add('hidden');
+    tabLogin.className = 'py-2 rounded-lg text-xs font-bold bg-indigo-600 text-white shadow transition';
+    tabReg.className = 'py-2 rounded-lg text-xs font-bold text-slate-300 hover:text-white transition';
+  } else {
+    loginPanel.classList.add('hidden'); regPanel.classList.remove('hidden');
+    tabReg.className = 'py-2 rounded-lg text-xs font-bold bg-indigo-600 text-white shadow transition';
+    tabLogin.className = 'py-2 rounded-lg text-xs font-bold text-slate-300 hover:text-white transition';
+  }
+}
+
+function togglePasswordVisibility(inputId, btn) {
+  const inp = document.getElementById(inputId);
+  if (!inp) return;
+  const isPass = inp.type === 'password';
+  inp.type = isPass ? 'text' : 'password';
+  btn.innerHTML = isPass ? '<i class="fa-solid fa-eye-slash"></i>' : '<i class="fa-solid fa-eye"></i>';
+}
+
+function fillDemoAccount() {
+  document.getElementById('loginEmail').value = 'demo@shoescorner.bg';
+  document.getElementById('loginPassword').value = 'demo123';
+  showToast('Попълнен е демо профил (demo@shoescorner.bg)');
+}
+
+// ADMIN DEMO AUTH
+const ADMIN_EMAIL = 'admin@shoescorner.bg';
+const ADMIN_PASSWORD = 'Admin123!';
+const ADMIN_SESSION_KEY = 'shoesCornerAdminSession';
+let isAdminLoggedIn = localStorage.getItem(ADMIN_SESSION_KEY) === 'active';
+
+function openAdminAccess() {
+  if (isAdminLoggedIn) { refreshAdminDashboard(); openModal('adminDashboardModal'); }
+  else { document.getElementById('adminLoginError')?.classList.add('hidden'); openModal('adminLoginModal'); }
+}
+
+function handleAdminLogin(e) {
+  e.preventDefault();
+  const email = document.getElementById('adminEmail').value.trim().toLowerCase();
+  const password = document.getElementById('adminPassword').value;
+  const error = document.getElementById('adminLoginError');
+  if (email !== ADMIN_EMAIL || password !== ADMIN_PASSWORD) {
+    error.textContent = 'Невалиден администраторски имейл или парола.';
+    error.classList.remove('hidden');
+    return;
+  }
+  isAdminLoggedIn = true;
+  localStorage.setItem(ADMIN_SESSION_KEY, 'active');
+  document.getElementById('adminPassword').value = '';
+  error.classList.add('hidden');
+  closeModal('adminLoginModal');
+  updateAdminAccessButton();
+  refreshAdminDashboard();
+  openModal('adminDashboardModal');
+  showToast('Успешен администраторски вход.');
+}
+
+function updateAdminAccessButton() {
+  const label = document.getElementById('adminAccessLabel');
+  const button = document.getElementById('adminAccessBtn');
+  if (label) label.textContent = isAdminLoggedIn ? 'Админ панел' : 'Админ';
+  if (button) button.title = isAdminLoggedIn ? 'Отвори администраторския панел' : 'Администраторски вход';
+}
+
+function logoutAdmin() {
+  isAdminLoggedIn = false;
+  localStorage.removeItem(ADMIN_SESSION_KEY);
+  closeModal('adminDashboardModal');
+  updateAdminAccessButton();
+  showToast('Излязохте от администраторския панел.');
+}
+
+function refreshAdminDashboard() {
+  if (!isAdminLoggedIn) return;
+  const customers = registeredUsers.filter(user => user.email.toLowerCase() !== 'demo@shoescorner.bg');
+  document.getElementById('adminCustomerCount').textContent = customers.length;
+  document.getElementById('adminOrderCount').textContent = ordersHistory.length;
+  document.getElementById('adminProductCount').textContent = products.length;
+  document.getElementById('adminCustomersTable').innerHTML = customers.length
+    ? customers.map(u => `<tr><td class="p-3 font-semibold">${escapeAdminText(u.fullName || '—')}</td><td class="p-3">${escapeAdminText(u.email || '—')}</td><td class="p-3">${escapeAdminText(u.phone || '—')}</td><td class="p-3">${escapeAdminText(u.city || '—')}</td></tr>`).join('')
+    : '<tr><td colspan="4" class="p-4 text-center text-slate-500">Все още няма регистрирани клиенти.</td></tr>';
+  const orders = ordersHistory.slice(-8).reverse();
+  document.getElementById('adminOrdersList').innerHTML = orders.length
+    ? orders.map(o => `<div class="py-3 border-b last:border-0 border-slate-200 dark:border-slate-700 flex flex-wrap justify-between gap-2"><div><strong>${escapeAdminText(o.orderNumber)}</strong><p class="text-slate-500 mt-1">${escapeAdminText(o.fullName)} ${escapeAdminText(o.date)}</p></div><strong class="text-indigo-500">${formatPrice(o.totalBGN)}</strong></div>`).join('')
+    : '<p class="text-slate-500">Няма налични поръчки.</p>';
+}
+
+function escapeAdminText(value) {
+  return String(value).replace(/[&<>"']/g, char => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[char]));
+}
+
+function handleLoginSubmit(e) {
+  e.preventDefault();
+  const email = document.getElementById('loginEmail').value.trim().toLowerCase();
+  const password = document.getElementById('loginPassword').value;
+  const remember = document.getElementById('loginRememberMe').checked;
+  const errBox = document.getElementById('loginErrorBox');
+  const found = registeredUsers.find(u => u.email.toLowerCase() === email && u.password === password);
+  if (!found) {
+    document.getElementById('loginErrorText').textContent = 'Невалиден имейл адрес или парола. Опитайте отново или използвайте Демо профил.';
+    errBox.classList.remove('hidden');
+    return;
+  }
+  errBox.classList.add('hidden');
+  currentUser = { ...found };
+  saveCurrentUserToStorage(remember);
+  updateAuthUI();
+  closeModal('authModal');
+  showToast(`Добре дошли обратно, ${currentUser.fullName.trim().split(/\s+/)[0]}!`);
+}
+
+function handleRegisterSubmit(e) {
+  e.preventDefault();
+  const fullName = document.getElementById('regFullName').value.trim();
+  const email = document.getElementById('regEmail').value.trim();
+  const phone = document.getElementById('regPhone').value.trim();
+  const city = document.getElementById('regCity').value.trim();
+  const password = document.getElementById('regPassword').value;
+  const confirmPassword = document.getElementById('regConfirmPassword').value;
+  const errBox = document.getElementById('registerErrorBox');
+  const errText = document.getElementById('registerErrorText');
+
+  if (password !== confirmPassword) {
+    errText.textContent = 'Двете въведени пароли не съвпадат.';
+    errBox.classList.remove('hidden');
+    return;
+  }
+  if (registeredUsers.some(u => u.email.toLowerCase() === email.toLowerCase())) {
+    errText.textContent = 'Вече съществува регистриран профил с този имейл адрес.';
+    errBox.classList.remove('hidden');
+    return;
+  }
+  errBox.classList.add('hidden');
+  const newUser = { fullName, email, phone, city, password };
+  registeredUsers.push(newUser);
+  saveUsersToStorage();
+  currentUser = { ...newUser };
+  saveCurrentUserToStorage(true);
+  updateAuthUI();
+  document.getElementById('registerForm').reset();
+  closeModal('authModal');
+  showToast(`Успешна регистрация! Добре дошли в ShoesCorner.bg, ${fullName.split(/\s+/)[0]}!`);
+}
+
+function logoutUser() {
+  currentUser = null;
+  saveCurrentUserToStorage(false);
+  updateAuthUI();
+  showToast('Успешно излязохте от вашия профил.');
+}
+
+function openProfileModal(subTab = 'profile') {
+  if (!currentUser) { openAuthModal('login'); return; }
+  document.getElementById('profileModalInitials').textContent = getUserInitials(currentUser.fullName);
+  document.getElementById('profileModalTitle').textContent = `Здравей, ${currentUser.fullName}`;
+  document.getElementById('profileModalSubtitle').textContent = currentUser.email;
+  document.getElementById('profFullName').value = currentUser.fullName || '';
+  document.getElementById('profEmail').value = currentUser.email || '';
+  document.getElementById('profPhone').value = currentUser.phone || '';
+  document.getElementById('profCity').value = currentUser.city || '';
+  renderProfileOrdersList();
+  switchProfileSubTab(subTab);
+  openModal('profileModal');
+}
+
+function switchProfileSubTab(subTab) {
+  const infoPanel = document.getElementById('profileInfoPanel');
+  const ordersPanel = document.getElementById('profileOrdersPanel');
+  const tabInfo = document.getElementById('profTabInfo');
+  const tabOrders = document.getElementById('profTabOrders');
+  if (subTab === 'profile') {
+    infoPanel.classList.remove('hidden'); ordersPanel.classList.add('hidden');
+    tabInfo.className = 'px-4 py-2.5 text-xs font-bold border-b-2 border-indigo-500 text-indigo-500 transition';
+    tabOrders.className = 'px-4 py-2.5 text-xs font-bold border-b-2 border-transparent text-slate-500 hover:text-slate-800 dark:hover:text-white transition';
+  } else {
+    infoPanel.classList.add('hidden'); ordersPanel.classList.remove('hidden');
+    tabOrders.className = 'px-4 py-2.5 text-xs font-bold border-b-2 border-indigo-500 text-indigo-500 transition';
+    tabInfo.className = 'px-4 py-2.5 text-xs font-bold border-b-2 border-transparent text-slate-500 hover:text-slate-800 dark:hover:text-white transition';
+  }
+}
+
+function handleProfileUpdate(e) {
+  e.preventDefault();
+  if (!currentUser) return;
+  const fullName = document.getElementById('profFullName').value.trim();
+  const phone = document.getElementById('profPhone').value.trim();
+  const city = document.getElementById('profCity').value.trim();
+  currentUser.fullName = fullName; currentUser.phone = phone; currentUser.city = city;
+  const idx = registeredUsers.findIndex(u => u.email.toLowerCase() === currentUser.email.toLowerCase());
+  if (idx !== -1) { registeredUsers[idx] = { ...registeredUsers[idx], fullName, phone, city }; saveUsersToStorage(); }
+  saveCurrentUserToStorage(true);
+  updateAuthUI();
+  showToast('Промените в профила са запазени!');
+}
+
+function renderProfileOrdersList() {
+  const listEl = document.getElementById('profileOrdersList');
+  const countBadge = document.getElementById('profileOrdersCountBadge');
+  if (!listEl || !currentUser) return;
+  const myOrders = ordersHistory.filter(o => o.userEmail && o.userEmail.toLowerCase() === currentUser.email.toLowerCase());
+  if (countBadge) countBadge.textContent = myOrders.length;
+  listEl.innerHTML = myOrders.length
+    ? myOrders.map(o => `<div class="p-4 rounded-2xl bg-slate-100 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 space-y-2"><div class="flex justify-between"><strong>${o.orderNumber}</strong><span class="text-xs text-emerald-500 font-bold">Потвърдена</span></div><p class="text-xs text-slate-500">${o.date} • Общо: ${formatPrice(o.totalBGN)}</p></div>`).join('')
+    : '<p class="text-center text-xs text-slate-500 py-8">Все още нямате направени поръчки.</p>';
+}
+
+function formatPrice(bgn) {
+  return currency === 'BGN' ? `${bgn.toFixed(2)} лв.` : `€${(bgn * rate).toFixed(2)}`;
+}
+
+function renderNavigationAndFilters() {
+  const topBar = document.getElementById('topBrandBar');
+  const mobileLinks = document.getElementById('mobileBrandLinks');
+  const filterPills = document.getElementById('filterPills');
+
+  if (topBar) {
+    topBar.innerHTML = [
+      `<button onclick="filterBrand('all')" data-brand="all" class="brand-nav-pill px-3 py-1.5 rounded-xl text-xs font-bold whitespace-nowrap transition bg-indigo-600 text-white shadow">Всички (20)</button>`,
+      ...brands.map(b => `<button onclick="filterBrand('${b}')" data-brand="${b}" class="brand-nav-pill px-3 py-1.5 rounded-xl text-xs font-semibold whitespace-nowrap transition bg-slate-900 text-slate-300 hover:bg-slate-800 hover:text-white border border-slate-800">${b} <span class="text-[10px] opacity-60">(12)</span></button>`)
+    ].join('');
+  }
+  if (mobileLinks) {
+    mobileLinks.innerHTML = [
+      `<button onclick="filterBrand('all');toggleMobileMenu()" class="col-span-2 text-left px-3 py-2 rounded-xl bg-indigo-600 text-white font-bold">Всички обувки (20 марки)</button>`,
+      ...brands.map(b => `<button onclick="filterBrand('${b}');toggleMobileMenu()" class="text-left px-3 py-2 rounded-xl hover:bg-slate-800 text-slate-200 truncate">${b}</button>`)
+    ].join('');
+  }
+  if (filterPills) {
+    filterPills.innerHTML = [
+      `<button onclick="filterBrand('all')" data-brand="all" class="filter-pill px-3.5 py-1.5 rounded-xl text-xs font-bold bg-indigo-600 text-white shadow transition">Всички (20 марки)</button>`,
+      ...brands.map(b => `<button onclick="filterBrand('${b}')" data-brand="${b}" data-group="${brandMeta[b].group}" class="filter-pill px-3.5 py-1.5 rounded-xl text-xs font-semibold bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 hover:border-indigo-400 transition">${b}</button>`)
+    ].join('');
+  }
+}
+
+function getSelectedSize(productId) {
+  return document.getElementById(`size-${productId}`)?.value || '42';
+}
+
+function toggleCardSizeOptions(productId) {
+  const panel = document.getElementById(`size-${productId}-options`);
+  const trigger = document.getElementById(`size-${productId}-trigger`);
+  const chevron = document.getElementById(`size-${productId}-chevron`);
+  if (!panel || !trigger) return;
+  const opening = panel.classList.contains('hidden');
+  panel.classList.toggle('hidden', !opening);
+  trigger.setAttribute('aria-expanded', String(opening));
+  if (chevron) chevron.classList.toggle('rotate-180', opening);
+}
+
+function selectCardSize(productId, size) {
+  const select = document.getElementById(`size-${productId}`);
+  const selectedLabel = document.getElementById(`size-${productId}-selected`);
+  const panel = document.getElementById(`size-${productId}-options`);
+  const trigger = document.getElementById(`size-${productId}-trigger`);
+  const chevron = document.getElementById(`size-${productId}-chevron`);
+  if (!select || !selectedLabel) return;
+  select.value = String(size);
+  selectedLabel.textContent = `№ ${size}`;
+  if (panel) {
+    panel.querySelectorAll('[data-card-size]').forEach(btn => {
+      const active = Number(btn.dataset.cardSize) === Number(size);
+      btn.setAttribute('aria-pressed', String(active));
+      btn.className = `min-h-[36px] rounded-lg border text-xs font-extrabold transition ${active ? 'border-indigo-600 bg-indigo-600 text-white shadow-md' : 'border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:border-indigo-400 hover:text-indigo-600'}`;
+    });
+    panel.classList.add('hidden');
+  }
+  if (trigger) trigger.setAttribute('aria-expanded', 'false');
+  if (chevron) chevron.classList.remove('rotate-180');
+}
+
+function buildProductCardHTML(p, isKids = false) {
+  const meta = brandMeta[p.brand] || { badge: 'bg-slate-900/90 text-white' };
+  const isGirl = p.gender === 'girls';
+  const isBoy = p.gender === 'boys';
+  const isWomen = p.audience === 'women';
+  const isMen = p.audience === 'men';
+  const sizes = isKids ? [28,30,32,34,36,38] : isWomen ? [36,37,38,39,40,41] : [40,41,42,43,44,45];
+  const defSize = isKids ? 32 : isWomen ? 38 : 42;
+  const accentBtn = isGirl ? 'bg-pink-600 hover:bg-pink-500 text-white' : isBoy ? 'bg-sky-600 hover:bg-sky-500 text-white' : 'bg-slate-900 dark:bg-indigo-600 hover:bg-indigo-500 text-white';
+  const audienceBadge = isKids
+    ? (isBoy ? `<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-[10px] font-bold bg-sky-500/15 text-sky-400 border border-sky-500/30"><i class="fa-solid fa-child"></i> Момчета</span>` : `<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-[10px] font-bold bg-pink-500/15 text-pink-400 border border-pink-500/30"><i class="fa-solid fa-child-dress"></i> Момичета</span>`)
+    : (isWomen ? `<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-[10px] font-bold bg-rose-500/15 text-rose-400 border border-rose-500/30"><i class="fa-solid fa-venus"></i> Жени</span>` : `<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-[10px] font-bold bg-blue-500/15 text-blue-400 border border-blue-500/30"><i class="fa-solid fa-mars"></i> Мъже</span>`);
+
+  return `
+  <div class="bg-white dark:bg-slate-800/80 rounded-2xl border border-slate-200 dark:border-slate-700/70 overflow-hidden shadow-md hover:shadow-2xl hover:-translate-y-1 transition-all duration-300 flex flex-col">
+    <div class="relative aspect-[4/3] bg-slate-200 dark:bg-slate-700 overflow-hidden">
+      <button type="button" class="product-details-trigger w-full h-full block" onclick="openProductDetails(${p.id})" aria-label="Виж детайли за ${p.name}">
+        <img src="${p.image}" alt="${p.name}" loading="lazy" onerror="this.src='https://placehold.co/600x450/1e293b/f8fafc?text=${encodeURIComponent(p.brand)}'" class="w-full h-full object-cover hover:scale-105 transition-transform duration-500">
+        <span class="absolute bottom-3 right-3 px-3 py-1.5 rounded-lg bg-slate-950/80 text-white text-xs font-bold"><i class="fa-solid fa-eye mr-1"></i>Детайли</span>
+      </button>
+      <span class="absolute top-3 left-3 px-3 py-1 rounded-full text-xs font-bold backdrop-blur-md shadow ${meta.badge}">${p.brand}</span>
+      <span class="absolute top-3 right-3 px-2.5 py-1 rounded-full text-xs font-bold bg-indigo-600/95 text-white shadow">${p.tag}</span>
+    </div>
+    <div class="p-5 flex-grow flex flex-col justify-between space-y-4">
+      <div>
+        <div class="flex items-center justify-between gap-2 mb-1">
+          <p class="text-xs text-slate-400 uppercase tracking-wider font-semibold">${p.brand}</p>
+          ${audienceBadge}
+        </div>
+        <button type="button" onclick="openProductDetails(${p.id})" class="text-left text-lg font-bold text-slate-900 dark:text-white leading-snug hover:text-indigo-500 transition">${p.name}</button>
+      </div>
+      <div class="space-y-2">
+        <div class="flex items-center justify-between gap-2">
+          <label for="size-${p.id}-trigger" class="text-xs font-semibold text-slate-500 dark:text-slate-400">${isKids ? 'Детски размер:' : 'Размер (EU):'}</label>
+          <button type="button" id="size-${p.id}-trigger" onclick="toggleCardSizeOptions(${p.id})" aria-expanded="false" aria-controls="size-${p.id}-options" class="inline-flex min-w-[78px] items-center justify-between gap-2 rounded-xl border border-slate-300 dark:border-slate-600 bg-slate-100 dark:bg-slate-900 px-3 py-2 text-xs font-extrabold text-slate-800 dark:text-slate-100 shadow-sm hover:border-indigo-500 transition">
+            <span id="size-${p.id}-selected">№ ${defSize}</span>
+            <i class="fa-solid fa-chevron-down text-[10px] text-slate-500 transition-transform" id="size-${p.id}-chevron"></i>
+          </button>
+        </div>
+        <div id="size-${p.id}-options" class="hidden grid grid-cols-3 gap-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-900/80 p-2" role="group">
+          ${sizes.map(s => `<button type="button" onclick="selectCardSize(${p.id}, ${s})" data-card-size="${s}" aria-pressed="${s === defSize}" class="min-h-[36px] rounded-lg border text-xs font-extrabold transition ${s === defSize ? 'border-indigo-600 bg-indigo-600 text-white shadow-md' : 'border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:border-indigo-400'}">${s}</button>`).join('')}
+        </div>
+        <select id="size-${p.id}" class="sr-only" tabindex="-1" aria-hidden="true">${sizes.map(s => `<option value="${s}" ${s === defSize ? 'selected' : ''}>№ ${s}</option>`).join('')}</select>
+      </div>
+      <div class="pt-3 border-t border-slate-100 dark:border-slate-700/70 flex items-center justify-between gap-3">
+        <span class="text-xl font-extrabold text-indigo-600 dark:text-indigo-400">${formatPrice(p.priceBGN)}</span>
+        <div class="flex items-center gap-2">
+          <button type="button" onclick="openProductDetails(${p.id})" class="px-3 py-2.5 rounded-xl bg-slate-200 dark:bg-slate-700 text-slate-700 dark:text-slate-200 font-bold text-xs hover:bg-slate-300 dark:hover:bg-slate-600 transition">Детайли</button>
+          <button type="button" onclick="addToCart(${p.id}, getSelectedSize(${p.id}))" class="px-4 py-2.5 rounded-xl ${accentBtn} font-bold text-sm shadow transition flex items-center gap-2 shrink-0"><i class="fa-solid fa-cart-plus"></i> Купи</button>
+        </div>
+      </div>
+    </div>
+  </div>`;
+}
+
+function getProductDescription(p) {
+  const audience = p.gender === 'boys' ? 'за момчета' : p.gender === 'girls' ? 'за момичета' : p.audience === 'women' ? 'за жени' : 'за мъже';
+  return `Стилен и удобен модел ${p.name} от ${p.brand}, предназначен ${audience}. Изберете подходящия размер и добавете в количката.`;
+}
+
+function renderDetailsSizeOptions(sizes, selectedSize) {
+  const container = document.getElementById('detailsProductSizeOptions');
+  if (!container) return;
+  container.innerHTML = sizes.map(size => {
+    const active = Number(size) === Number(selectedSize);
+    return `<button type="button" onclick="selectDetailsSize(${size})" class="relative min-h-[48px] rounded-xl border-2 font-extrabold text-sm transition ${active ? 'border-indigo-600 bg-indigo-600 text-white shadow-lg' : 'border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:border-indigo-400'}">${size}</button>`;
+  }).join('');
+  document.getElementById('detailsSelectedSizeLabel').textContent = `№ ${selectedSize}`;
+}
+
+function selectDetailsSize(size) {
+  const select = document.getElementById('detailsProductSize');
+  if (!select) return;
+  select.value = String(size);
+  renderDetailsSizeOptions(Array.from(select.options).map(o => Number(o.value)), Number(size));
+}
+
+function openProductDetails(productId) {
+  const p = allCatalogProducts.find(item => Number(item.id) === Number(productId));
+  if (!p) return;
+  activeDetailsProductId = p.id;
+  const isKids = p.gender === 'boys' || p.gender === 'girls';
+  const sizes = isKids ? [28,30,32,34,36,38] : p.audience === 'women' ? [36,37,38,39,40,41] : [40,41,42,43,44,45];
+  const sizeSelect = document.getElementById('detailsProductSize');
+  sizeSelect.innerHTML = sizes.map(s => `<option value="${s}">№ ${s}</option>`).join('');
+  const def = isKids ? 32 : p.audience === 'women' ? 38 : 42;
+  sizeSelect.value = String(def);
+  renderDetailsSizeOptions(sizes, def);
+  document.getElementById('detailsProductImage').src = p.image;
+  document.getElementById('detailsProductImage').alt = p.name;
+  document.getElementById('detailsProductBrand').textContent = p.brand;
+  document.getElementById('detailsProductName').textContent = p.name;
+  document.getElementById('detailsProductTag').textContent = p.tag || 'Обувки';
+  document.getElementById('detailsProductAudience').textContent = isKids ? (p.gender === 'boys' ? 'Момчета' : 'Момичета') : (p.audience === 'women' ? 'Жени' : 'Мъже');
+  document.getElementById('detailsProductDescription').textContent = getProductDescription(p);
+  document.getElementById('detailsProductPrice').textContent = formatPrice(p.priceBGN);
+  const modal = document.getElementById('productDetailsModal');
+  modal.classList.remove('hidden'); modal.classList.add('flex');
+  document.body.classList.add('overflow-hidden');
+}
+
+function openProductImageZoom() {
+  const source = document.getElementById('detailsProductImage');
+  if (!source?.src) return;
+  const zoom = document.getElementById('productImageZoom');
+  document.getElementById('productImageZoomed').src = source.src;
+  zoom.classList.remove('hidden'); zoom.classList.add('flex');
+}
+
+function closeProductImageZoom() {
+  const zoom = document.getElementById('productImageZoom');
+  if (!zoom) return;
+  zoom.classList.add('hidden'); zoom.classList.remove('flex');
+}
+
+function closeProductDetails() {
+  const modal = document.getElementById('productDetailsModal');
+  if (!modal) return;
+  modal.classList.add('hidden'); modal.classList.remove('flex');
+  document.body.classList.remove('overflow-hidden');
+  activeDetailsProductId = null;
+}
+
+function buyProductFromDetails() {
+  if (activeDetailsProductId === null) return;
+  addToCart(activeDetailsProductId, document.getElementById('detailsProductSize').value);
+  closeProductDetails();
+}
+
+function changeCatalogPage(page) {
+  currentPage = page;
+  renderProducts(currentFilter);
+  document.getElementById('productGrid').scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+
+function renderProducts(brand = currentFilter) {
+  currentFilter = brand;
+  let list = brand === 'all' ? products : products.filter(p => p.brand === brand);
+  if (currentAudienceFilter !== 'all') list = list.filter(p => p.audience === currentAudienceFilter);
+  if (currentStyleGroup !== 'all') list = list.filter(p => brandMeta[p.brand].group === currentStyleGroup);
+  const totalPages = Math.max(1, Math.ceil(list.length / pageSize));
+  currentPage = Math.min(Math.max(1, currentPage), totalPages);
+  const visible = list.slice((currentPage - 1) * pageSize, currentPage * pageSize);
+
+  const audLabel = currentAudienceFilter === 'men' ? ' • Мъже' : currentAudienceFilter === 'women' ? ' • Жени' : '';
+  document.getElementById('currentCategoryTitle').textContent = (brand === 'all' ? 'Всички обувки (20 марки)' : brand) + audLabel;
+  document.getElementById('productCount').textContent = `Показани са ${visible.length} от ${list.length} модела • Страница ${currentPage} от ${totalPages}`;
+  document.getElementById('productCountBadge').textContent = `${list.length} модела`;
+  document.getElementById('productGrid').innerHTML = visible.length ? visible.map(p => buildProductCardHTML(p, false)).join('') : '<div class="col-span-full text-center py-12 text-slate-400">Няма намерени модели.</div>';
+
+  const pagination = document.getElementById('catalogPagination');
+  pagination.innerHTML = totalPages > 1
+    ? `<button type="button" onclick="changeCatalogPage(${currentPage - 1})" ${currentPage === 1 ? 'disabled' : ''} class="px-3 py-2 rounded-lg border border-slate-300 dark:border-slate-700 text-sm font-bold disabled:opacity-40">‹ Предишна</button>${Array.from({length: totalPages}, (_, i) => i + 1).map(page => `<button type="button" onclick="changeCatalogPage(${page})" class="w-10 h-10 rounded-lg text-sm font-bold ${page === currentPage ? 'bg-indigo-600 text-white' : 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300'}">${page}</button>`).join('')}<button type="button" onclick="changeCatalogPage(${currentPage + 1})" ${currentPage === totalPages ? 'disabled' : ''} class="px-3 py-2 rounded-lg border border-slate-300 dark:border-slate-700 text-sm font-bold disabled:opacity-40">Следваща ›</button>`
+    : '';
+}
+
+function renderKidsSection() {
+  document.getElementById('boysGrid').innerHTML = boysProducts.map(p => buildProductCardHTML(p, true)).join('');
+  document.getElementById('girlsGrid').innerHTML = girlsProducts.map(p => buildProductCardHTML(p, true)).join('');
+}
+
+function filterKidsGender(mode) {
+  currentKidsGender = mode;
+  document.getElementById('boysBlock').classList.toggle('hidden', mode === 'girls');
+  document.getElementById('girlsBlock').classList.toggle('hidden', mode === 'boys');
+  document.querySelectorAll('.kids-tab-btn').forEach(btn => btn.className = 'kids-tab-btn px-4 py-2 rounded-xl text-xs font-bold text-slate-700 dark:text-slate-300 hover:bg-white/60 dark:hover:bg-slate-700 transition flex items-center gap-1.5');
+  const active = document.getElementById(`kids-tab-${mode}`);
+  if (active) active.className = `kids-tab-btn px-4 py-2 rounded-xl text-xs font-bold text-white shadow transition ${mode === 'girls' ? 'bg-pink-600' : mode === 'boys' ? 'bg-sky-600' : 'bg-indigo-600'}`;
+}
+
+function renderAdditionalWomensSeasons() {
+  [
+    ["springWomenGrid", springWomenProducts],
+    ["summerWomenGrid", summerWomenProducts],
+    ["fallWomenGrid", fallWomenProducts],
+    ["springMenGrid", springMenProducts],
+    ["summerMenGrid", summerMenProducts],
+    ["fallMenGrid", fallMenProducts]
+  ].forEach(([gridId, collection]) => {
+    const grid = document.getElementById(gridId);
+    if (grid) grid.innerHTML = collection.map(product => buildProductCardHTML(product, false)).join('');
+  });
+}
+
+function renderSeasonalSection() {
+  const men = currentSeasonalType === 'all' ? seasonalMenProducts : seasonalMenProducts.filter(p => p.seasonalType === currentSeasonalType);
+  const women = currentSeasonalType === 'all' ? seasonalWomenProducts : seasonalWomenProducts.filter(p => p.seasonalType === currentSeasonalType);
+  document.getElementById('seasonalMenGrid').innerHTML = men.map(p => buildProductCardHTML(p, false)).join('');
+  document.getElementById('seasonalWomenGrid').innerHTML = women.map(p => buildProductCardHTML(p, false)).join('');
+  document.getElementById('seasonalMenCountBadge').textContent = `${men.length} модела`;
+  document.getElementById('seasonalWomenCountBadge').textContent = `${women.length} модела`;
+}
+
+function filterSeasonalGender(mode) {
+  currentSeasonalGender = mode;
+  document.getElementById('seasonalMenBlock').classList.toggle('hidden', mode === 'women');
+  document.getElementById('seasonalWomenBlock').classList.toggle('hidden', mode === 'men');
+  document.querySelectorAll('.seasonal-tab-btn').forEach(btn => btn.className = 'seasonal-tab-btn px-4 py-2 rounded-xl text-xs font-bold text-slate-700 dark:text-slate-300 hover:bg-white/60 dark:hover:bg-slate-700 transition flex items-center gap-1.5');
+  const active = document.getElementById(`seasonal-tab-${mode}`);
+  if (active) active.className = `seasonal-tab-btn px-4 py-2 rounded-xl text-xs font-bold text-white shadow transition ${mode === 'women' ? 'bg-rose-600' : mode === 'men' ? 'bg-blue-600' : 'bg-indigo-600'}`;
+}
+
+function filterSeasonalType(type) {
+  currentSeasonalType = type;
+  document.querySelectorAll('.stype-btn').forEach(btn => btn.className = 'stype-btn px-3 py-2 rounded-xl text-xs font-bold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-700 hover:border-amber-400 transition');
+  const active = document.getElementById(`stype-${type}`);
+  if (active) active.className = 'stype-btn px-3 py-2 rounded-xl text-xs font-bold bg-amber-600 text-white transition';
+  renderSeasonalSection();
+}
+
+function filterAdultAudience(aud, shouldScroll = true) {
+  currentPage = 1; currentAudienceFilter = aud;
+  document.querySelectorAll('.aud-btn').forEach(btn => btn.className = 'aud-btn px-3 py-1.5 rounded-lg text-xs font-bold text-slate-600 dark:text-slate-300 hover:text-indigo-400 transition flex items-center gap-1');
+  const active = document.getElementById(`aud-${aud}`);
+  if (active) active.className = `aud-btn px-3 py-1.5 rounded-lg text-xs font-bold text-white shadow-sm transition flex items-center gap-1 ${aud === 'women' ? 'bg-rose-600' : aud === 'men' ? 'bg-blue-600' : 'bg-indigo-600'}`;
+  renderProducts(currentFilter);
+  if (shouldScroll) document.getElementById('currentCategoryTitle').scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+
+function filterStyleGroup(group) {
+  currentPage = 1; currentStyleGroup = group;
+  document.querySelectorAll('.style-group-btn').forEach(btn => btn.className = 'style-group-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-slate-100 dark:bg-slate-900 text-slate-600 dark:text-slate-300 hover:border-indigo-400 border border-slate-200 dark:border-slate-700 transition');
+  const active = document.getElementById(`style-${group}`);
+  if (active) active.className = 'style-group-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-indigo-600 text-white transition';
+  renderProducts(currentFilter);
+}
+
+function filterBrand(brand, shouldScroll = true) {
+  currentPage = 1;
+  renderProducts(brand);
+  if (shouldScroll) document.getElementById('currentCategoryTitle').scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+
+function addToCart(id, size = '42') {
+  const product = allCatalogProducts.find(p => p.id === id);
+  if (!product) return;
+  const existing = cart.find(item => item.id === id && item.size === size);
+  if (existing) existing.qty += 1;
+  else cart.push({ ...product, size, qty: 1 });
+  updateCartUI();
+  showToast(`Добавено: ${product.name} (№ ${size})`);
+}
+
+function updateQty(index, delta) {
+  if (!cart[index]) return;
+  cart[index].qty += delta;
+  if (cart[index].qty <= 0) cart.splice(index, 1);
+  updateCartUI();
+}
+
+function updateCartUI() {
+  const totalQty = cart.reduce((sum, item) => sum + item.qty, 0);
+  const totalBGN = cart.reduce((sum, item) => sum + item.priceBGN * item.qty, 0);
+  document.getElementById('cartCount').textContent = totalQty;
+  document.getElementById('cartTotal').textContent = formatPrice(totalBGN);
+  document.getElementById('cartItems').innerHTML = cart.length
+    ? cart.map((item, idx) => `<div class="flex items-center gap-3 p-3 rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700"><img src="${item.image}" alt="${item.name}" class="w-16 h-16 rounded-lg object-cover shrink-0"><div class="flex-grow min-w-0"><h4 class="font-bold text-sm truncate">${item.name}</h4><p class="text-[11px] text-slate-400">Размер: <strong>№ ${item.size}</strong></p><p class="text-xs font-semibold text-indigo-500 mt-0.5">${formatPrice(item.priceBGN)}</p></div><div class="flex items-center gap-1.5"><button onclick="updateQty(${idx}, -1)" class="w-7 h-7 rounded-lg bg-slate-200 dark:bg-slate-700 font-bold">-</button><span class="text-sm font-bold w-5 text-center">${item.qty}</span><button onclick="updateQty(${idx}, 1)" class="w-7 h-7 rounded-lg bg-slate-200 dark:bg-slate-700 font-bold">+</button></div></div>`).join('')
+    : '<p class="text-center text-slate-400 py-12">Количката ви е празна.</p>';
+}
+
+function openCheckoutModal() {
+  if (!cart.length) { showToast('Моля, добавете обувки в количката първо.'); return; }
+  toggleCartDrawer();
+  document.getElementById('checkoutFormStep').classList.remove('hidden');
+  document.getElementById('checkoutSuccessStep').classList.add('hidden');
+  const badge = document.getElementById('checkoutAccountBadge');
+  const loginPrompt = document.getElementById('checkoutLoginPrompt');
+  if (currentUser) {
+    document.getElementById('chkFullName').value = currentUser.fullName || '';
+    document.getElementById('chkPhone').value = currentUser.phone || '';
+    document.getElementById('chkEmail').value = currentUser.email || '';
+    if (currentUser.city) document.getElementById('chkCity').value = currentUser.city;
+    badge?.classList.remove('hidden'); loginPrompt?.classList.add('hidden');
+  } else {
+    badge?.classList.add('hidden'); loginPrompt?.classList.remove('hidden');
+  }
+  const subtotalBGN = cart.reduce((s, it) => s + it.priceBGN * it.qty, 0);
+  const shippingBGN = subtotalBGN >= 150 ? 0 : 7.90;
+  document.getElementById('checkoutSummaryItems').innerHTML = cart.map(it => `<div class="flex justify-between text-xs pb-2 border-b border-slate-200 dark:border-slate-700"><span>${it.qty}x ${it.name} (№ ${it.size})</span><strong>${formatPrice(it.priceBGN * it.qty)}</strong></div>`).join('');
+  document.getElementById('chkSubtotal').textContent = formatPrice(subtotalBGN);
+  document.getElementById('chkShipping').textContent = shippingBGN === 0 ? 'Безплатна (0.00 лв.)' : formatPrice(shippingBGN);
+  document.getElementById('chkGrandTotal').textContent = formatPrice(subtotalBGN + shippingBGN);
+  openModal('checkoutModal');
+}
+
+function submitOrder(e) {
+  e.preventDefault();
+  const fullName = document.getElementById('chkFullName').value.trim();
+  const phone = document.getElementById('chkPhone').value.trim();
+  const email = document.getElementById('chkEmail').value.trim();
+  const city = document.getElementById('chkCity').value.trim();
+  const courier = document.getElementById('chkCourier').value;
+  const address = document.getElementById('chkAddress').value.trim();
+  const paymentMethod = document.querySelector('input[name="paymentMethod"]:checked')?.value || 'Наложен платеж';
+  const subtotalBGN = cart.reduce((s, it) => s + it.priceBGN * it.qty, 0);
+  const grandTotalBGN = subtotalBGN + (subtotalBGN >= 150 ? 0 : 7.90);
+  const orderNumber = `SC-2026-${Math.floor(1000 + Math.random() * 9000)}`;
+  ordersHistory.unshift({ orderNumber, date: new Date().toLocaleDateString('bg-BG'), userEmail: currentUser ? currentUser.email : email, fullName, phone, email, city, courier, address, paymentMethod, totalBGN: grandTotalBGN, items: cart.map(c => ({ ...c })) });
+  saveOrdersToStorage(); renderRecentOrdersForReturns();
+  document.getElementById('confirmedOrderNumber').textContent = orderNumber;
+  document.getElementById('confirmedOrderDetails').textContent = `${fullName} • ${city} (${courier}) • ${paymentMethod} • Общо: ${formatPrice(grandTotalBGN)}`;
+  cart = []; updateCartUI();
+  document.getElementById('checkoutFormStep').classList.add('hidden');
+  document.getElementById('checkoutSuccessStep').classList.remove('hidden');
+  showToast(`Поръчка ${orderNumber} е приета успешно!`);
+}
+
+function populateReturnProductsSelect() {
+  const select = document.getElementById('retProductSelect');
+  if (select) select.innerHTML = allCatalogProducts.map(p => `<option value="${p.id}">${p.brand} — ${p.name}</option>`).join('');
+}
+
+function toggleExchangeSizeField(actionVal) {
+  document.getElementById('retNewSizeWrap').classList.toggle('hidden', actionVal !== 'exchange');
+  document.getElementById('retIbanWrap').classList.toggle('hidden', actionVal === 'exchange');
+}
+
+function renderRecentOrdersForReturns() {
+  const box = document.getElementById('recentOrdersBox');
+  const list = document.getElementById('recentOrdersList');
+  if (!box || !list) return;
+  const relevant = currentUser ? ordersHistory.filter(o => o.userEmail?.toLowerCase() === currentUser.email.toLowerCase()) : ordersHistory;
+  if (!relevant.length) { box.classList.add('hidden'); return; }
+  box.classList.remove('hidden');
+  list.innerHTML = relevant.slice(0, 4).map(ord => `<button type="button" onclick="prefillReturnFromOrder('${ord.orderNumber}')" class="px-3 py-1.5 rounded-xl bg-white dark:bg-slate-800 border border-indigo-400/40 text-xs font-bold text-indigo-500 hover:bg-indigo-600 hover:text-white transition">${ord.orderNumber}</button>`).join('');
+}
+
+function prefillReturnFromOrder(orderNum) {
+  const ord = ordersHistory.find(o => o.orderNumber === orderNum);
+  if (!ord) return;
+  document.getElementById('retOrderNumber').value = ord.orderNumber;
+  document.getElementById('retContact').value = ord.email || ord.phone;
+  if (ord.items?.[0]) { document.getElementById('retProductSelect').value = ord.items[0].id; document.getElementById('retCurrentSize').value = ord.items[0].size || '42'; }
+  showToast(`Попълнени са данните от поръчка ${orderNum}`);
+}
+
+function goToReturnsWithLastOrder() {
+  if (ordersHistory.length) prefillReturnFromOrder(ordersHistory[0].orderNumber);
+  document.getElementById('returnsSection').scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+
+function submitReturnRequest(e) {
+  e.preventDefault();
+  const orderNumber = document.getElementById('retOrderNumber').value.trim();
+  const productId = Number(document.getElementById('retProductSelect').value);
+  const currentSize = document.getElementById('retCurrentSize').value;
+  const action = document.getElementById('retAction').value;
+  const newSize = document.getElementById('retNewSize').value;
+  const prod = allCatalogProducts.find(p => p.id === productId);
+  const productName = prod ? prod.name : 'Избран модел';
+  const trackingCode = `RET-2026-${Math.floor(1000 + Math.random() * 9000)}`;
+  document.getElementById('returnConfirmSummary').innerHTML = action === 'exchange'
+    ? `Замяна на <strong>${productName}</strong> от <strong>№ ${currentSize}</strong> за нов размер <strong>№ ${newSize}</strong> (Поръчка: ${orderNumber}).`
+    : `Възстановяване на сумата за <strong>${productName}</strong> (Размер <strong>№ ${currentSize}</strong>, Поръчка: ${orderNumber}).`;
+  document.getElementById('returnTrackingCode').textContent = trackingCode;
+  document.getElementById('returnFormContainer').classList.add('hidden');
+  document.getElementById('returnConfirmation').classList.remove('hidden');
+  showToast(`Заявка ${trackingCode} е регистрирана успешно!`);
+}
+
+function resetReturnForm() {
+  document.getElementById('returnShoesForm').reset();
+  toggleExchangeSizeField('refund');
+  document.getElementById('returnConfirmation').classList.add('hidden');
+  document.getElementById('returnFormContainer').classList.remove('hidden');
+}
+
+function handleSearch(query) {
+  const q = query.trim().toLowerCase();
+  const container = document.getElementById('searchResults');
+  if (!q) { container.innerHTML = '<p class="text-slate-400 text-center py-6">Въведете име на модел или марка за търсене...</p>'; return; }
+  const matches = allCatalogProducts.filter(p => p.name.toLowerCase().includes(q) || p.brand.toLowerCase().includes(q) || (p.tag || '').toLowerCase().includes(q));
+  container.innerHTML = matches.length
+    ? matches.slice(0, 15).map(p => `<div class="flex items-center justify-between p-3 rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 gap-3"><div class="flex items-center gap-3 min-w-0"><img src="${p.image}" alt="${p.name}" class="w-12 h-12 rounded-lg object-cover shrink-0"><div class="min-w-0"><p class="font-bold text-sm truncate">${p.name}</p><p class="text-xs text-slate-400">${p.brand} • <span class="text-indigo-500 font-semibold">${formatPrice(p.priceBGN)}</span></p></div></div><div class="flex gap-1.5"><button type="button" onclick="openProductDetails(${p.id});closeModal('searchModal')" class="px-2.5 py-2 rounded-lg bg-slate-200 dark:bg-slate-700 text-xs font-bold">Детайли</button><button type="button" onclick="addToCart(${p.id}, '${p.gender ? '32' : p.audience === 'women' ? '38' : '42'}');closeModal('searchModal')" class="px-3 py-2 rounded-lg bg-indigo-600 text-white text-xs font-bold">Купи</button></div></div>`).join('')
+    : '<p class="text-slate-400 text-center py-6">Няма намерени модели.</p>';
+}
+
+function openAboutTab(tabName) {
+  document.querySelectorAll('.about-panel').forEach(p => p.classList.add('hidden'));
+  document.getElementById(`panel-${tabName}`)?.classList.remove('hidden');
+  document.querySelectorAll('.about-tab-btn').forEach(btn => btn.className = 'about-tab-btn px-5 py-3 rounded-2xl text-sm font-bold flex items-center gap-2 transition bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700 hover:border-slate-400');
+  const active = document.getElementById(`tab-${tabName}`);
+  if (active) active.className = 'about-tab-btn px-5 py-3 rounded-2xl text-sm font-bold flex items-center gap-2 transition shadow-md bg-indigo-600 text-white';
+  document.getElementById('aboutSections').scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+
+function toggleMobileMenu() { document.getElementById('mobileMenu').classList.toggle('hidden'); }
+function toggleCartDrawer() { const d = document.getElementById('cartDrawer'); d.classList.toggle('hidden'); d.classList.toggle('flex'); }
+function openModal(id) {
+  const m = document.getElementById(id);
+  m.classList.remove('hidden'); m.classList.add('flex');
+  if (id === 'searchModal') setTimeout(() => document.getElementById('searchInput').focus(), 50);
+  if (id === 'authModal') setTimeout(() => document.getElementById('loginEmail')?.focus(), 50);
+}
+function closeModal(id) { const m = document.getElementById(id); m.classList.add('hidden'); m.classList.remove('flex'); }
+function toggleDarkMode() { document.documentElement.classList.toggle('dark', document.getElementById('themeToggle').checked); }
+function changeCurrency(val) {
+  currency = val;
+  renderProducts(currentFilter);
+  renderKidsSection();
+  renderSeasonalSection();
+  renderAdditionalWomensSeasons();
+  updateCartUI();
+}
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  document.getElementById('toastMsg').textContent = msg;
+  t.classList.remove('hidden'); t.classList.add('flex');
+  clearTimeout(window.toastTimer);
+  window.toastTimer = setTimeout(() => { t.classList.add('hidden'); t.classList.remove('flex'); }, 2800);
+}
+
+document.addEventListener('keydown', (e) => {
+  if (e.key === 'Escape') {
+    ['searchModal', 'settingsModal', 'checkoutModal', 'authModal', 'profileModal', 'adminLoginModal', 'adminDashboardModal'].forEach(id => closeModal(id));
+    closeProductImageZoom();
+    closeProductDetails();
+  }
+});
+
+document.addEventListener('click', (event) => {
+  const control = event.target.closest('header button, header a');
+  if (!control || control.hasAttribute('disabled')) return;
+  control.classList.remove('header-click-animate');
+  void control.offsetWidth;
+  control.classList.add('header-click-animate');
+  control.addEventListener('animationend', () => control.classList.remove('header-click-animate'), { once: true });
+}, true);
+
+// Initialize App
+loadAuthFromStorage();
+updateAuthUI();
+updateAdminAccessButton();
+renderNavigationAndFilters();
+renderProducts('all');
+renderKidsSection();
+renderSeasonalSection();
+renderAdditionalWomensSeasons();
+populateReturnProductsSelect();
+</script>
+</body>
+</html>
